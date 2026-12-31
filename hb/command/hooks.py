@@ -11,11 +11,11 @@ from pathlib import Path
 from hb import config
 from hb.store import replace
 
-WORDS = "Every Claude chat on this Mac gets a ticket, in the app and in the terminal. The ticket keeps the chat’s name, the first 500 characters of your first message, the first 300 characters of Claude’s answer each time it stops, the folder, and the branch with its repo, no matter what they say. It all stays on this Mac. A chat that starts with `q:` doesn’t get one."  # what the user says yes to
+WORDS = "Every Claude chat on this Mac gets a ticket, in the app and in the terminal. The ticket keeps the chat’s name, the first 500 characters of your first message, the first 300 characters of Claude’s answer each time it stops, the folder, and the branch with its repo, no matter what they say. It stays on this Mac, unless you also turn on the daily tidy-up. A chat that starts with `q:` doesn’t get one."  # what the user says yes to
 EVENTS = "UserPromptSubmit", "Stop"
 COMPANY = Path("/Library/Application Support/ClaudeCode" if sys.platform == "darwin" else "/etc/claude-code")  # where a company's rules stand, which go before the user's
 HOW = f"""{config.command()} hooks       says what they do and whether they’re on
-{config.command()} hooks on    turns them on, after a yes from the user
+{config.command()} hooks on    turns them on
 {config.command()} hooks off   turns them off"""
 
 
@@ -174,8 +174,8 @@ def main(words):
         if not turn(True):
             sys.exit(1)
         return print(f"Now send a message in any Claude chat, even one that’s already open. Then {config.command()} check tells you which ticket it got")
-    print({"on": f"They’re on. To turn them off: {config.command()} hooks off", "off": f"They aren’t on yet. After a yes from the user: {config.command()} hooks on",
-           "odd": f"There are some Homebase hooks, but not these ones: they point to another folder, or somebody changed them. After a yes from the user: {config.command()} hooks on"}.get(state()) or f"{config.short(file())} can’t be read as plain JSON, so you have to add them by hand")
+    print({"on": f"They’re on. To turn them off: {config.command()} hooks off", "off": f"They’re off. To turn them on: {config.command()} hooks on",
+           "odd": f"There are some Homebase hooks, but not these ones: they point to another folder, or somebody changed them. To fix that: {config.command()} hooks on"}.get(state()) or f"{config.short(file())} can’t be read as plain JSON, so you have to add them by hand")
 
 
 if __name__ == "__main__":

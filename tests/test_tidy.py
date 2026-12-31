@@ -467,7 +467,7 @@ class Command(Base):
 
     def test_it_says_what_it_does_and_does_it_only_when_told(self):
         self.answers([("HB-1", "Mend the lamp")])
-        self.assertEqual(self.types(), (0, f"{tidy.WORDS}\n\nIt’s off. After a yes from the user: {config.command()} tidy on\n"))
+        self.assertEqual(self.types(), (0, f"{tidy.WORDS}\n\nIt’s off. To turn it on: {config.command()} tidy on\n"))
         self.assertIsNone(self.got())
         self.says("the lamp is out")
         self.assertEqual(self.types("on")[1][:28], "✓ The daily tidy-up is on. I")
@@ -520,8 +520,9 @@ class Asked(Base):
         app = App(self.root / "data", self.files, {**self.config, "id": config.DEMO["id"], "claude": None})
         got = app.gets["/api/tickets"]({})
         self.assertEqual((got["where"], got["notes"]["file"]), ("Made up, and gone when you quit the demo", "notes.md"))
-        self.assertIn(" `./homebase tidy undo` ", got["tidy"]["words"])
-        self.assertNotRegex(json.dumps(got) + app.shown({})["command"], "[~/]/|/homebase-|/files")
+        self.assertIn(" `~/homebase/homebase tidy undo` ", got["tidy"]["words"])  # the README's folder, whatever its own is
+        self.assertEqual((app.shown({})["command"], app.shown({})["update"]), ("~/homebase/homebase", "cd ~/homebase && git switch main && git pull && ./homebase setup"))
+        self.assertNotRegex(json.dumps(got).replace("~/homebase/homebase", ""), "[~/]/|/homebase-|/files")
         with self.assertRaises(ValueError):
             app.posts["/api/tickets/tidy"]({"on": True})
 

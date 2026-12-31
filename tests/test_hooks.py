@@ -174,7 +174,7 @@ class Command(Base):
         self.assertEqual((code, self.file.exists()), (0, False))
         self.assertTrue(words.startswith(hooks.WORDS))
         self.assertEqual(json.loads(words[words.index('{"hooks'):words.index("\n\nThey")]), {"hooks": {event: [{"hooks": [OURS]}] for event in hooks.EVENTS}})
-        self.assertRegex(words, r"\nThey aren’t on yet\. After a yes from the user: \S+/homebase hooks on\n$")
+        self.assertRegex(words, r"\nThey’re off\. To turn them on: \S+/homebase hooks on\n$")
         for odd, ends in ((["on", "now"], 2), (["of"], 2), (["--help"], 0)):
             self.assertEqual((self.hooks(*odd)[0], self.file.exists()), (ends, False))
 

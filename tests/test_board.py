@@ -130,7 +130,7 @@ class Typed(unittest.TestCase):
 
     def test_a_ticket_from_the_terminal_and_a_look_at_the_notes(self):
         said = lambda *words: self.run_it("ticket", *words).stdout
-        self.assertEqual([said("Call", "Ana"), said("call ana")], ["HB-1\n", "HB-1 was already there\n"])
+        self.assertEqual([said("Call", "Ana"), said("call ana")], ["✓ Made ticket HB-1\n", "HB-1 was already there\n"])
         (self.files / "notes.md").write_text("- [ ] Old\n")
         self.assertEqual(said(), "notes: 1 there already\n")
         (self.files / "notes.md").write_text("- [ ] Old\n- [ ] Oil the lamp\n- [ ] Mend the net\n")

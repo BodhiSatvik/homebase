@@ -162,7 +162,7 @@ def main(words):
         if not yes and input("Go ahead? Type yes or no: ").strip().lower() not in ("y", "yes"):
             return print("Nothing was done")
     except EOFError:  # nobody can type here
-        print(f"\nNobody answered, so nothing was done. After a yes from the user: {config.command()} {' '.join(['paper', *words, '--yes'])}")
+        print(f"\nNobody answered, so nothing was done. Once there’s a yes: {config.command()} {' '.join(['paper', *words, '--yes'])}")
         sys.exit(2)
     print("Claude is reading. That takes a minute or two", flush=True)
     listed, began = lambda some: json.dumps([*some], ensure_ascii=False), time.monotonic()

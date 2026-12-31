@@ -15,7 +15,7 @@ from pathlib import Path
 from hb import board, config, tidy
 from hb.command import hooks
 from hb.command import tidy as daily
-from hb.command.found import KNOW, OK, RUN, STOP, answers, folder, free, gets, mac, many, misplaced, program, short, tracker
+from hb.command.found import KNOW, LEAST, OK, RUN, STOP, answers, folder, free, gets, mac, many, misplaced, older, program, short, tracker
 from hb.store import replace
 from hb.tickets import Tickets
 
@@ -109,7 +109,7 @@ def build(said):
     done = subprocess.run(["shell/build.sh", "install"], cwd=config.ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if done.returncode:
         sys.exit("\n".join([f"{STOP} The app couldn’t be built. Everything else is done. This is the last thing the build said:", *done.stdout.strip().splitlines()[-5:], f"Homebase still runs in the browser. Type this in the terminal and leave it open: {RUN}"]))
-    did(f"The app: {short(app)}" + ". It is a new one, so macOS asks once more whether it may see your calendar. Click Allow" * again)
+    did(f"The app: {short(app)}" + ". This is a new build, so macOS will ask about your calendar again. Click Allow" * again)
     for other in app.parent.glob("*.app"):
         if other != app and not other.is_symlink() and config.stranger(other, said["id"]) is None:
             shutil.rmtree(other)
@@ -197,12 +197,13 @@ class Setup:
         at, its, old = Path(self.said["files"]), self.its, Path(config.whole(self.was)["files"])
         if (self.begins or self.args.files or not at.exists()) and (why := misplaced(at)):
             return [(STOP, f"Your files can’t go in {short(at)}, because {why}. Pick another folder with --files, such as --files ~/homebase-files")]
+        elsewhere = "" if self.args.files else f". To put them somewhere else, type: {self.again()} --files ~/my-files"
         stays = [(KNOW, f"What’s in {short(old)} stays there. This only changes where Homebase looks")] * (at != old and old.is_dir() and any(old.iterdir()))
         if not self.tickets:
-            return [(OK, f"Your files: {short(at)}" + ("" if at.is_dir() else ", a new folder. To put them somewhere else: --files <folder>")), *stays]
+            return [(OK, f"Your files: {short(at)}" + ("" if at.is_dir() else f", a new folder{elsewhere}")), *stays]
         if its.gone():
             if self.begins or at.is_dir() and not any(at.iterdir()) and not stays:
-                return [(OK, f"Your files: {short(at)}, " + ("which gets a new board" if at.is_dir() else "a new folder with a new board in it. To put them somewhere else: --files <folder>")), *stays]
+                return [(OK, f"Your files: {short(at)}, " + ("which gets a new board" if at.is_dir() else f"a new folder with a new board in it{elsewhere}")), *stays]
             return [(STOP, f"There’s no board in {short(at)}. Setup doesn’t move your files, so move them there first, or name the folder they’re in" if stays else f"{its.gone()}. If they’re gone for good, make an empty folder there, and it gets a new board")]
         there = board._keys((its.folder / "config.yml").read_text() + "\n").get("statuses", [])
         if lacks := [status for status in board.STATUSES if status not in there]:
@@ -214,7 +215,9 @@ class Setup:
         """{what it is about: (the question, what is recommended)}, of those that nobody has answered. Backlog.md is among them when it isn't here."""
         out = {}
         if not self.command:
-            out["get"] = f"Is it OK to install Backlog.md? It keeps the tickets. It’s free and open source: https://github.com/MrLesk/Backlog.md. This line installs it: {gets(shutil.which('backlog'))}", "yes. Without it there are no tickets, but the rest of Homebase still works"
+            what = (f"You have Backlog.md {old}, and Homebase needs {LEAST} or later, because older versions let any web page change your board. Is it OK to update it? Your other boards will use the new version too. This line updates it" if (old := older(self.path))
+                    else "Is it OK to install Backlog.md? It keeps the tickets. It’s free and open source: https://github.com/MrLesk/Backlog.md. This line installs it")
+            out["get"] = f"{what}: {gets(shutil.which('backlog'))}", "yes. Without it there are no tickets, but the rest of Homebase still works"
         if not self.args.tracker:
             out["tracker"] = ("Should the open issues and pull requests in that tracker become tickets?", "yes") if self.tracked[0] == OK else (
                 f"Do you run a tracker on this Mac, a program that knows your issues and pull requests? If so, what’s its address, such as {TRACKER}? The open ones become tickets.", "none, if you don’t have one. You can add it any time")

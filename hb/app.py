@@ -110,7 +110,8 @@ class App:
     def shown(self, query):
         """The settings, the files that couldn't be read since Homebase started, which is told once, whether this is a demo, and for the Guide where the data, the files and the log are. By `data` and `user` setup knows its own Homebase (command/found.py)."""
         demo, gone = self.config["id"] == setup.DEMO["id"], "Made up, and gone when you quit the demo"
-        return {**self.settings(), "broken": self.store.broken, "demo": demo, "command": "./homebase" if demo else setup.command(), "update": f"cd {setup.pasted(setup.ROOT)} && " * (not demo) + "git switch main && git pull && ./homebase setup", "data": gone if demo else setup.short(setup.data(self.config["id"])), "files": gone if demo else setup.short(self.config["files"]),
+        at, command = ("~/homebase", "~/homebase/homebase") if demo else (setup.pasted(setup.ROOT), setup.command())  # a demo's pictures are for showing around, so it names the README's folder and never its own
+        return {**self.settings(), "broken": self.store.broken, "demo": demo, "command": command, "update": f"cd {at} && git switch main && git pull && ./homebase setup", "data": gone if demo else setup.short(setup.data(self.config["id"])), "files": gone if demo else setup.short(self.config["files"]),
                 "user": os.getuid(), "log": self.log or setup.short(setup.log(self.config["id"])), "loop": bool(self.config["loop"])}
 
     def change(self, body):

@@ -21,7 +21,7 @@ def main(text):
     board = Tickets(said["files"], said)
     if text:
         id, new = board.capture(text)
-        print(id if new else f"{id} was already there")
+        print(f"✓ Made ticket {id}" if new else f"{id} was already there")
     else:
         did, missing = board.sync(still=0), {"notes": f"there’s no {config.short(board.notes)}", "tracker": "it isn’t answering"}
         print(" · ".join(f"{name}: {told(got, missing[name])}" for name, got in did.items()))

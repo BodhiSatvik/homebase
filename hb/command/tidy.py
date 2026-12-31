@@ -7,7 +7,7 @@ from hb.tickets import Tickets
 from hb.tidy import WORDS, Tidy
 
 HOW = f"""{config.command()} tidy        says what it does, whether it’s on, and how the last run went
-{config.command()} tidy on     turns it on, after a yes from the user
+{config.command()} tidy on     turns it on
 {config.command()} tidy off    turns it off
 {config.command()} tidy now    runs it right now, for a tenth of a cent to a cent
 {config.command()} tidy undo   undoes the last run, and the next time the one before it"""
@@ -38,7 +38,7 @@ def last(its):
 
 
 def alone(its):
-    print(f"{WORDS}\n\nIt’s {'on' if its.on() else f'off. After a yes from the user: {config.command()} tidy on'}\n{last(its)}".rstrip())
+    print(f"{WORDS}\n\nIt’s {'on' if its.on() else f'off. To turn it on: {config.command()} tidy on'}\n{last(its)}".rstrip())
 
 
 def off(its):

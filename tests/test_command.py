@@ -31,10 +31,11 @@ class Typed(unittest.TestCase):
 
 class Command(Typed):
     def test_alone_it_says_what_it_can_do_and_an_unknown_word_does_nothing_else(self):
-        for words, code in [([], 0), (["dmeo"], 2), (["demo", "--ap"], 2), (["--help"], 2), (["check", "home"], 2)]:
+        for words, code, begins in [([], 0, "Homebase, from the terminal. Type "), (["--help"], 0, "Homebase, from the terminal. Type "), (["dmeo"], 2, "There’s no command called dmeo.\n\nHomebase"),
+                                    (["demo", "--ap"], 2, "demo doesn’t take “--ap”.\n\nHomebase"), (["check", "home"], 2, "check doesn’t take “home”.\n\nHomebase")]:
             with self.subTest(words):
                 done = subprocess.run([ROOT / "homebase", *words], cwd=self.at, env=self.env, capture_output=True, text=True, timeout=60)
-                self.assertEqual((done.returncode, done.stderr), (code, ""))
+                self.assertEqual((done.returncode, done.stderr, done.stdout[:len(begins)]), (code, "", begins))
                 self.assertIn("  demo [--app]   ", done.stdout)
         self.assertEqual(sorted(p.name for p in self.at.iterdir()), ["browser", "home", "tmp"])
 

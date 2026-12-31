@@ -17,6 +17,8 @@ OK, KNOW, STOP = "✓·✗"  # what a line begins with: all is well, good to kno
 RUN = f"{config.command()} run"
 short = config.short
 many = lambda n, what: f"{n} {what}{'s' * (n != 1)}"
+told = lambda version: ".".join(map(str, version))
+LEAST = told(board.LEAST)
 
 
 def mac():
@@ -70,18 +72,23 @@ def gets(old):
     return f"curl -fL --create-dirs -o ~/.local/bin/backlog https://github.com/MrLesk/Backlog.md/releases/latest/download/{file} && chmod +x ~/.local/bin/backlog"
 
 
+def older(path):
+    """The version of a Backlog.md that program() turned down for its age, or None when there is none at all."""
+    at = shutil.which("backlog")
+    version = at and board.version(at, path)
+    return told(version) if version else None
+
+
 def program(given, was, path):
     """(the whole path of a Backlog.md that is new enough, or None, the line about it)."""
-    least, told = ".".join(map(str, board.LEAST)), lambda version: ".".join(map(str, version))
     for at in [given] if given else filter(None, [was, shutil.which("backlog"), str(config.home() / ".local/bin/backlog")]):  # the last is where the line of gets() puts it, and a terminal may not look there
         if (version := board.version(at, path)) and version >= board.LEAST:
             return at, (OK, f"Backlog.md {told(version)}: {short(at)}")
     if given:
-        return None, (STOP, f"There’s no Backlog.md {least} or later at {short(given)}")
-    at = shutil.which("backlog")
-    old = at and board.version(at, path)
-    why = f"Backlog.md is {told(old)} here, and the board needs {least} or later, because older versions let any web page change your board" if old else "Backlog.md isn’t on this Mac, and tickets don’t work without it"
-    return None, (STOP, f"{why}. Run this to get it, then type this again: {gets(at)}")
+        return None, (STOP, f"There’s no Backlog.md {LEAST} or later at {short(given)}")
+    old = older(path)
+    why = f"Backlog.md is {old} here, and the board needs {LEAST} or later, because older versions let any web page change your board" if old else "Backlog.md isn’t on this Mac, and tickets don’t work without it"
+    return None, (STOP, f"{why}. Run this to get it, then type this again: {gets(shutil.which('backlog'))}")
 
 
 def tracker(its):

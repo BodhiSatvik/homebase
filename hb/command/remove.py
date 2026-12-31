@@ -8,6 +8,7 @@ from pathlib import Path
 
 from hb import config, settings
 from hb.command import hooks
+from hb.command.setup import yes
 from hb.store import Store
 
 # Asks an app to quit as ⌘Q does, and says the process ids it had. It goes by the whole id and the place, so no other Homebase ends.
@@ -48,6 +49,8 @@ def caches(id):
 
 def main():
     said = config.read()
+    if os.isatty(0) and not yes("Take Homebase off this Mac? Your own files stay."):
+        sys.exit("Nothing was changed.")
     data, id, out = config.data(said["id"]), said["id"], hooks.turn(False)
     if data.is_dir() and settings.read(store := Store(data))["tidy"]:
         settings.change(store, {"tidy": False})

@@ -53,7 +53,8 @@ class Base(unittest.TestCase):
             self.put(name, does)
         for name in ("backlog", "claude"):
             (self.at / "bin" / name).symlink_to(ROOT / f"tests/fake_{name}.py")
-        self.env = {**{k: v for k, v in os.environ.items() if not k.startswith(("HOMEBASE_", "CLAUDE"))}, "HOME": str(self.home), "HOMEBASE_HOME": str(self.home), "HOMEBASE_LOCAL": str(self.local), "PATH": f"{self.at}/bin:/usr/bin:/bin", "AT": str(self.at), "COLUMNS": "300"}
+        self.env = {**{k: v for k, v in os.environ.items() if not k.startswith(("HOMEBASE_", "CLAUDE"))}, "HOME": str(self.home), "HOMEBASE_HOME": str(self.home), "HOMEBASE_LOCAL": str(self.local), "PATH": f"{self.at}/bin:/usr/bin:/bin", "AT": str(self.at), "COLUMNS": "300",
+                    "PYTHONDONTWRITEBYTECODE": "1"}  # Apple's Python keeps its bytecode in the home folder, and that has to stay empty here
 
     def put(self, name, does):
         """A program of its own on the PATH."""
@@ -148,7 +149,7 @@ class First(Base):
             self.assertEqual(((self.home / ".claude").exists(), self.opened()), (False, False))
             last = said.strip().splitlines()[-3:]
             self.assertEqual([line[:29] for line in last], ["From now on you can open it w", "On Home, press Connect calend", "You can add tickets any time:"])
-            self.assertIn("✓ Your files: ~/homebase-files, a new folder. To put them somewhere else: --files <folder>\n", said)
+            self.assertRegex(said, r"\n✓ Your files: ~/homebase-files, a new folder\. To put them somewhere else, type: \S+/homebase setup( --yes)? --files ~/my-files\n")
 
     def test_with_tickets_every_question_is_there_with_the_command_for_its_answer(self):
         code, said = self.types("setup", "--tickets")
@@ -186,6 +187,7 @@ class First(Base):
         self.put("backlog", "echo 1.53.0"), self.put("brew", "exit 9"), self.put("npm", "exit 9")
         why = r"✗ Backlog\.md is 1\.53\.0 here, and the board needs 2\.1 or later, because older versions let any web page change your board\. Run this to get it, then type this again: "
         self.assertRegex(self.types("setup", "--tickets", "--yes")[1], why + "brew install backlog-md\n")
+        self.assertRegex(self.types("setup", "--tickets")[1], r"\n1\. You have Backlog\.md 1\.53\.0, and Homebase needs 2\.1 or later, .* Is it OK to update it\? Your other boards will use the new version too\. This line updates it: brew install backlog-md\n")
         (self.at / "node_modules").mkdir()
         (self.at / "bin/backlog").rename(self.at / "node_modules/backlog"), (self.at / "bin/backlog").symlink_to(self.at / "node_modules/backlog")
         self.assertRegex(self.types("setup", "--tickets", "--yes")[1], why + "npm i -g backlog.md\n")
@@ -312,7 +314,7 @@ class Again(Base):
         file = self.program / "shell/Shell.swift"
         self.addCleanup(os.utime, file, (file.stat().st_atime, file.stat().st_mtime))
         os.utime(file, (time.time() + 1,) * 2)
-        self.assertRegex(self.types("setup")[1], r"\n  Building the app .*\n✓ The app: ~/Applications/Homebase\.app\. It is a new one, so macOS asks once more whether it may see your calendar\. Click Allow\n")
+        self.assertRegex(self.types("setup")[1], r"\n  Building the app .*\n✓ The app: ~/Applications/Homebase\.app\. This is a new build, so macOS will ask about your calendar again\. Click Allow\n")
 
     def test_a_new_name_keeps_the_data_and_leaves_one_app(self):
         data = self.home / "Library/Application Support/local.homebase-app"
@@ -327,7 +329,7 @@ class Again(Base):
             self.assertEqual(config.data(config.read()["id"]), data)
         self.assertRegex(said, r"\n✓ \S+/Homebase\.app is gone, because it was the same app under its old name\n")
         self.assertEqual(json.loads((data / "habits.json").read_text()), {"x": 1})
-        self.assertIn("work OS.app. It is a new one", self.types("setup", "--name", "work OS")[1])  # on a disk to which both names are the same
+        self.assertIn("work OS.app. This is a new build", self.types("setup", "--name", "work OS")[1])  # on a disk to which both names are the same
         self.assertEqual(sorted(app.name for app in (self.home / "Applications").iterdir()), ["Other.app", "work OS.app"])
         self.write(name="Work OS")  # by hand, so without an id
         self.assertEqual((self.types("setup", "--name", "Desk", "--yes")[0], self.said()["id"], self.said()["files"]), (0, "local.homebase-app.work-os", "~/homebase-files-work-os"))
@@ -439,7 +441,7 @@ class Real(Base):
         self.assertEqual((self.at / "opened").read_text(), f"{self.app()}\n")
         self.assertRegex(does("hooks", "on"), r"^✓ The hooks are in ~/\.claude/settings\.json now")
         self.assertRegex(does("tidy", "on"), "^✓ The daily tidy-up is on")
-        self.assertEqual(does("ticket", "Call Ana"), "HB-1\n")
+        self.assertEqual(does("ticket", "Call Ana"), "✓ Made ticket HB-1\n")
         subprocess.run([self.program / "homebase", "hook"], env=self.env, input=json.dumps({"hook_event_name": "UserPromptSubmit", "session_id": "s1", "prompt": "Find the old map of the harbor", "cwd": "/"}), text=True, check=True, timeout=60)
         self.assertEqual(json.loads((self.home / "homebase-files/.homebase/heard.json").read_text())["chat"]["ticket"], "HB-2")
         self.assertRegex(self.types("paper")[1], r"\nNobody answered, so nothing was done\.")
@@ -504,6 +506,10 @@ class Remove(Base):
         self.assertEqual((code, self.app().exists()), (1, True))
         self.assertRegex(said, r"(?s)^✗ \S+/settings\.json can’t be read as plain JSON .*✗ Homebase is still open\. Quit it, then type this again\n$")
         self.put("osascript", "true")
+        code, said = self.answers("", to=("remove",))
+        self.assertEqual((code, said.splitlines()[-1], self.app().exists()), (1, "Nothing was changed.", True))
+        self.assertEqual((self.answers("yes", to=("remove",))[0], self.app().exists()), (1, False))
+        self.types("setup", "--yes")
         self.assertEqual((self.types("remove")[0], self.app().exists()), (1, False))
 
 

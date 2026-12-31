@@ -5,7 +5,7 @@ import sys
 
 from hb import config
 
-LIST = """Homebase, from the terminal. After ./homebase you can type:
+LIST = f"""Homebase, from the terminal. Type {config.command()} and then one of these:
 
   demo [--app]     shows Homebase with made-up data in your browser. demo --app builds the app first and opens it in its own window
   setup            puts Homebase on this Mac, or updates it. It asks before it changes anything. setup --tickets adds a board that fills itself with tickets, and setup --help lists the rest
@@ -26,10 +26,13 @@ MORE = {"test": ["tests/all.sh"], "setup": [sys.executable, "-m", "hb.command.se
 if __name__ == "__main__":
     first, *rest = sys.argv[1:] or [""]
     run = [*MORE[first], *rest] if first in MORE else WORDS.get(" ".join(sys.argv[1:]))
+    asked = sys.argv[1:] in (["-h"], ["--help"])
+    if not run and not asked:
+        print(f"{first} doesn’t take “{' '.join(rest)}”.\n" if first in WORDS else f"There’s no command called {first}.\n")
     if not first or not run:
         print(LIST, flush=True)
     if not run:
-        sys.exit(2)
+        sys.exit(0 if asked else 2)
     os.chdir(config.ROOT)
     past = os.environ.get("no_proxy") or os.environ.get("NO_PROXY")
     os.environ["no_proxy"] = os.environ["NO_PROXY"] = f"{past},127.0.0.1" if past else "127.0.0.1"  # a company's proxy doesn't know the programs on this Mac

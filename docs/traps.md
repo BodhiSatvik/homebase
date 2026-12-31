@@ -58,4 +58,4 @@ What WebKit, macOS and the test window do that nobody expects. Homebase has run 
 - WebKit asks macOS which mouse buttons are down, and that's the user's real mouse. `tests/snap.swift` always says none.
 - Only the real mouse can move a window. In `shell/SelfTest.swift` the test does that part itself.
 - A `<select>` and a color field open something of the Mac's that no test can press. Set the value and send `change`, as in `tests/e2e/settings.test.mjs`.
-- `tests/bridge.js` stands in for the app, so a page test says nothing about the real calendar. `./homebase test window` runs the real app.
+- In a page test, `tests/bridge.js` stands in for the app. `./homebase test window` runs the app itself, but on a made-up calendar too. So no test proves that the real calendar works.

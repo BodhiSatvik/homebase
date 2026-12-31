@@ -29,7 +29,7 @@ You're done when `check` is green, both pictures look right, and the tests of th
 | The newspaper and Sunday | `docs/paper.md`, `hb/scout.py`, `hb/sunday.py` |
 | The Mac window, its menus, the calendar | `shell/Shell.swift`, then `./homebase setup` |
 | A drag, a key, a focus or a redraw that misbehaves | `docs/traps.md` |
-| Write or fix a test | `tests/e2e/hand.mjs` has everything a test can do, a line about each |
+| Write or fix a test | `tests/README.md` |
 
 ## Rules
 - Nothing private enters this repo. The user's own things are in `local/`, in their files folder and in `~/Library/Application Support`. Never commit, quote or photograph them. The demo has made-up data for everything.

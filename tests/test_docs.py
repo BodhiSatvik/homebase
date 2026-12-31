@@ -10,7 +10,7 @@ from hb.command import own
 from hb.store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
-MOST = {"AGENTS.md": (60, 4000), "README.md": (90, 5000), "CONTRIBUTING.md": (40, 2500), "docs/work-os.md": (110, 9000), "docs/design.md": (90, 4000), "docs/add-a-page.md": (60, 4000), "docs/paper.md": (80, 5000), "docs/paper-example.md": (45, 3000), "docs/traps.md": (70, 6500)}  # lines, characters
+MOST = {"AGENTS.md": (60, 4000), "README.md": (90, 5000), "CONTRIBUTING.md": (40, 2500), "docs/work-os.md": (110, 9000), "docs/design.md": (90, 4000), "docs/add-a-page.md": (60, 4000), "docs/paper.md": (80, 5000), "docs/paper-example.md": (45, 3000), "docs/traps.md": (70, 6500), "tests/README.md": (70, 5000)}  # lines, characters
 
 
 class Docs(unittest.TestCase):
@@ -22,10 +22,15 @@ class Docs(unittest.TestCase):
     def test_every_command_and_every_file_they_name_is_there(self):
         homebase = runpy.run_path(str(ROOT / "homebase"))
         words = {word.partition(" ")[0] for word in [*homebase["WORDS"], *homebase["MORE"]]}
-        for file in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md")]:
-            text = file.read_text()
-            self.assertEqual([w for w in re.findall(r"\./homebase (\w+)", text) if w not in words], [], f"{file.name} names a command that ./homebase doesn't have")
-            self.assertEqual([p for p in re.findall(r"`((?:hb|web|shell|tests|docs)/[\w./-]+)`", text) if not (ROOT / p).exists()], [], f"{file.name} names a file that isn't there")
+        for file in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("tests/*.md")]:
+            text, name = file.read_text(), file.relative_to(ROOT)
+            self.assertEqual([w for w in re.findall(r"\./homebase (\w+)", text) if w not in words], [], f"{name} names a command that ./homebase doesn't have")
+            self.assertEqual([p for p in re.findall(r"`((?:hb|web|shell|tests|docs)/[\w./-]+)`", text) if not (ROOT / p).exists()], [], f"{name} names a file that isn't there")
+
+    def test_the_verbs_of_a_page_test_are_all_named(self):
+        there = re.findall(r"^export (?:async )?(?:const|function) (\w+)", (ROOT / "tests/e2e/hand.mjs").read_text(), re.M)
+        named = [verb for verbs in re.findall(r"^- .*: `([\w ]+)`$", (ROOT / "tests/README.md").read_text(), re.M) for verb in verbs.split()]
+        self.assertEqual(sorted(named), sorted(there), "tests/README.md and tests/e2e/hand.mjs don’t have the same verbs")
 
     def test_the_pictures_load_fast_and_say_nothing_about_the_mac_that_took_them(self):
         for name in ("home-day", "home-night"):

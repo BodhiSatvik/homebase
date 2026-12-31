@@ -1,0 +1,107 @@
+/* The picture and what stands below it on the left, today's list on the right from top to bottom, or as a panel below the picture. The page never scrolls: the lists do. */
+.home { display: grid; grid-template: minmax(380px, 1fr) minmax(0, auto) / minmax(0, 1fr) clamp(384px, 31vw, 520px); height: 100vh; min-height: 720px; position: relative; overflow: clip; }
+/* Needs you scrolls in the height that the habits give, or the picture would be drawn again each time a chat stops */
+.deck:has(.needs) { grid-template-columns: minmax(0, 1fr) clamp(212px, 27%, 300px); min-height: min(390px, 100vh - 380px); } .needs { contain: size; }
+/* In half a screen it stands below the habits: beside them their tiles have no room for the words */
+@media (max-width: 940px) { .deck:has(.needs) { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); } }
+
+.hours { position: absolute; inset: auto 0; height: 0; font-size: 11px; font-variant-numeric: tabular-nums; }
+.hours span { position: absolute; bottom: 4px; width: 60px; margin-left: -30px; text-align: center; white-space: nowrap; } .hours .edge { margin-left: -5px; text-align: left; }
+.hours b { display: inline-block; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--card) 72%, transparent); color: var(--ink); font-weight: 400; line-height: 16px; }
+/* The sky's own colour close around the headline, the date and what is said about the calendar, which stand on glow and on a sunset */
+.now p, .tools > span { text-shadow: 0 0 2px var(--halo), 0 0 5px var(--halo), 0 0 9px var(--halo); opacity: 1; } .now h1[title]:not([title='']) { pointer-events: auto; } .now h1 { text-shadow: 0 0 4px var(--halo), 0 0 16px var(--halo); }
+.now p button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-shadow: inherit; text-decoration: underline 1px; text-underline-offset: 3px; pointer-events: auto; } .now p button:is(:active, [aria-expanded=true]) { border-radius: 4px; background: color-mix(in srgb, var(--p-ink) 18%, transparent); }
+/* Clear of the headline, which takes up to 60% from the left: what is said about the calendar stands below the buttons */
+.tools { flex-wrap: wrap; justify-content: flex-end; max-width: calc(40% - 56px); } .tools > span { order: 1; flex-basis: 100%; margin: 0; text-align: right; }
+.hours i { position: absolute; bottom: 0; width: 2px; height: 26px; margin-left: -1px; border-radius: 1px; background: var(--p-ink); opacity: .85; }
+.events { position: absolute; inset: 0; pointer-events: none; }
+.events > * { position: absolute; pointer-events: auto; }
+.events s { width: 1px; background: var(--p-ink); opacity: .35; pointer-events: none; } .events s.past { opacity: .15; }
+.events .usual { height: 16px; padding: 0 6px; border: 0; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--over) 88%, transparent); color: var(--ink); font-size: 10.5px; line-height: 16px; text-align: left; white-space: nowrap; text-overflow: ellipsis; }
+/* Too short for its name: a line at its middle, which can be pressed as high as the others */
+.events .usual.slim { height: 6px; margin-top: 5px; border-radius: 3px; overflow: visible; background: var(--over); box-shadow: inset 0 0 0 3px var(--edge), 0 0 0 1px color-mix(in srgb, var(--p-ink) 20%, transparent); } .events .slim::after { content: ""; position: absolute; inset: -5px 0; }
+.events .usual:hover { background: var(--over); } .events .usual.past { background: color-mix(in srgb, var(--over) 94%, transparent); color: var(--ink2); } .events .slim.past:not(:hover) { background: color-mix(in srgb, var(--over) 55%, transparent); }
+.events .more { height: 22px; padding: 0 8px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--over) 88%, transparent); color: var(--ink); font-size: 12px; }
+
+.today { grid-area: 1 / 2 / 3 / 3; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; padding: 36px 12px 12px; border-left: 1px solid var(--line); background: var(--card); -webkit-user-select: none; user-select: none; }
+.today > header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 52px 10px 12px; }
+.today h2 { display: flex; gap: 16px; } .today h2 button { padding: 0; border: 0; background: none; font: 500 22px/1.3 var(--display); color: var(--ink3); } .today h2 button:hover, .today h2 [aria-pressed=true] { color: var(--ink); }
+.today ol { grid-area: 2 / 1; min-height: 0; overflow: hidden auto; scrollbar-width: none; scroll-padding-bottom: 28px; }
+.below { z-index: 1; height: 28px; padding: 0 12px 0 56px; border: 0; border-top: 1px solid var(--line); background: var(--card); color: var(--ink2); font-size: 12px; text-align: left; } .below:hover { color: var(--ink); } .today .below { grid-area: 2 / 1; align-self: end; }
+.today:has(.held) .below { pointer-events: none; }
+/* Flex and no grid: in a grid row WebKit keeps the height a button that wraps had before the window changed its size */
+.today li { position: relative; display: flex; flex-wrap: wrap; border-radius: 10px; }
+.today li:hover { background: color-mix(in srgb, var(--raised) 55%, transparent); } .today li.note:hover { background: none; }
+/* What doesn't fit beside a name stands below it. The name is never cut. */
+.today li > button:not(.tick) { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; min-height: 36px; padding: 8px 12px 8px 0; border: 0; border-radius: 10px; background: none; text-align: left; line-height: 20px; }
+.today li > .what:not(.tick) { margin-left: -8px; padding-left: 8px; }
+.today li b { min-width: 0; font-weight: 400; overflow-wrap: anywhere; } .today li small { color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.today .ev > button:not(.tick) { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 0; min-height: 32px; padding: 6px 12px 6px 0; } .today .ev small { margin-left: 12px; }
+.today time { padding-left: 12px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink2); white-space: nowrap; }
+.today .usual * { color: var(--ink3); } .today .usual b { font-size: 12px; } .today .usual > button:not(.tick) { min-height: 26px; padding-block: 3px; } .today .over * { color: var(--ink3); }
+.today .live time, .today .live small { color: var(--accent); font-weight: 500; }
+.today .ev + li:not(.ev) { margin-top: 13px; } .today .ev + li:not(.ev)::before { content: ""; position: absolute; inset: -7px 12px auto; border-top: 1px solid var(--line); }
+.today .fold > button:not(.tick) { min-height: 28px; padding: 4px 12px 4px 56px; font-size: 12px; color: var(--ink3); } .today .fold > button:hover { color: var(--ink); } .today .fold .icon { position: absolute; left: 20px; top: 6px; width: 16px; height: 16px; } .today .fold [aria-expanded=true] .icon { transform: rotate(90deg); }
+.today .note { display: block; padding: 8px 12px 8px 56px; font-size: 12px; color: var(--ink2); }
+
+/* Lantern light marks what is done, as on the water and on a habit's tile. */
+:is(.today, .needs) .tick { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 8px 18px 0; padding: 0; border: 1.5px solid var(--ink3); border-radius: 50%; background: none; color: inherit; font: 600 12px/1 var(--text); }
+/* The place to click is larger than the ring */
+:is(.today, .needs) .tick::after { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 36px; }
+:is(.today, .needs) .tick .icon { width: 14px; height: 14px; stroke-width: 2.6; opacity: 0; } :is(.today, .needs) .tick:hover:not([aria-disabled]) { border-color: var(--ink); } :is(.today, .needs) .tick:hover:not([aria-disabled]) .icon { opacity: .5; }
+.today .tick[aria-disabled] { border-style: dashed; cursor: default; opacity: .7; }
+:is(.today, .needs) .tick[aria-pressed=true] { border: 0; background: var(--lit); color: #1d1508; opacity: 1; } :is(.today, .needs) .tick[aria-pressed=true] .icon { opacity: 1; }
+:is(.today, .needs) .done .what b { color: var(--ink3); text-decoration: line-through; text-decoration-thickness: 1px; } .today .away b { color: var(--ink3); }
+.today .due .what small { color: var(--need); }
+.today .first { margin-bottom: 4px; background: var(--first); color: var(--on-first); } .today .first:hover { background: color-mix(in oklab, var(--first) 92%, var(--ink)); }
+.today .first > .what:not(.tick) { padding-block: 10px; } .today .first .what b { flex-basis: 100%; font: 600 15px/20px var(--text); } .today .first small { color: inherit !important; opacity: .82; } .today .first .tick { margin-top: 10px; border-color: currentColor !important; }
+/* Inside the row, because the list cuts off what stands out of it */
+.today li > button:not(.tick):focus-visible { outline-offset: -2px; } .today.mouse .what:focus-visible { outline: none; } .today .first :focus-visible { outline-color: currentColor; }
+.today .held { z-index: 1; background: var(--raised) !important; color: var(--ink); box-shadow: 0 6px 18px rgb(0 0 0 / .18); } .today .held * { cursor: grabbing; }
+
+.today .more { flex: 0 0 calc(100% - 56px); min-width: 0; margin-left: 56px; padding: 0 12px 12px 0; } .today .open:not(.first) { background: color-mix(in srgb, var(--raised) 55%, transparent); }
+.today .more :is(.prose, .small) { margin-bottom: 8px; font-size: 13px; line-height: 1.45; } .today .first .more :is(.prose, .prose a, .small) { color: inherit; }
+.today .dot { flex: none; width: 5px; height: 5px; margin: 16px 25.5px 0; border-radius: 50%; background: var(--ink3); } .today .first .dot { margin-top: 18px; background: currentColor; }
+.today li form { flex: 1; min-width: 0; padding: 2px 12px 6px 0; } .today li input { height: 32px; margin-left: -9px; width: calc(100% + 9px); padding: 0 8px; border-radius: 8px; }
+.today .more footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .today .more .btn { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 12px; text-decoration: none; } .today .more .btn:not(.primary) { color: var(--ink); } .today .more footer small { font-size: 11px; }
+
+.today > form { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; margin-top: 8px; border-radius: 10px; background: var(--bg); } .today > form .ring { justify-self: center; display: grid; color: var(--ink3); }
+.today > form input { height: 40px; padding: 0 12px 0 0; border: 0; background: none; outline: none; } .today > form:focus-within { box-shadow: 0 0 0 2px var(--accent); } .today > form:focus-within .ring { color: var(--accent); }
+.today form small { color: var(--need); } .today form small:empty { display: none; } .today > form small { grid-column: 2; padding-bottom: 8px; }
+/* One button for both places of the list, and it never moves: in the list's heading, or at the end of the picture's own buttons */
+.btn[data-lay] { position: absolute; right: 20px; top: 34px; z-index: 1; border-color: transparent; background: color-mix(in srgb, var(--card) 88%, transparent); color: var(--ink); } .btn[data-lay]:hover { background: var(--raised); }
+[data-list=below] > .btn[data-lay] { --held: var(--over-held); border-color: var(--edge); background: color-mix(in srgb, var(--over) 88%, transparent); } [data-list=below] > .btn[data-lay]:hover { background: var(--over); }
+/* The list below stands beside the habits. It has the height that they give, or enough for a few tasks */
+[data-list=below] > .deck { min-height: 390px; }
+[data-list=below] > .picture { grid-column: 1 / 3; } [data-list=below] .tools::after { content: ""; width: 32px; }
+[data-list=below] > .today { grid-area: 2 / 2; contain: size; margin: 16px 20px 20px -4px; padding: 14px 4px 4px; border: 1px solid var(--line); border-radius: 16px; }
+[data-list=below] > .today > header { align-items: center; min-height: 40px; padding: 0 12px 12px; } [data-list=below] .today h2 { gap: 12px; } [data-list=below] .today h2 button { font: inherit; }
+[data-list=below] .today > form { margin-top: 4px; border-radius: 12px; }
+/* Messages stand over the heading of the habits and grow up into the picture, where only the lanterns can be pressed, and each of those has a tile too. The list and the box beside a row stay free */
+.habits > header { anchor-name: --habits; } #toasts { right: anchor(--habits right, 24px); bottom: anchor(--habits bottom, 24px); }
+
+.deck .tiles { flex: 0 1 auto; min-height: 0; overflow: hidden auto; scrollbar-width: none; } .deck .habits { position: relative; } .habits .below { position: absolute; inset: auto 8px 0; height: 20px; padding: 0 8px; }  /* below the tiles, in the panel's own edge, so that nothing moves for it */
+/* The chats that stopped. Two lines of each of its two texts, and all of it under the pointer */
+.deck .needs { padding-bottom: 2px; } .needs > header { margin-bottom: 8px; } .deck .needs > ol { flex: 0 1 auto; min-height: 0; margin: 0 -8px; overflow: hidden auto; scrollbar-width: none; }
+.needs li { position: relative; display: flex; border-radius: 10px; } .needs li:not(.note):hover { background: var(--raised); } .needs .note { padding: 4px 8px; color: var(--ink2); overflow-wrap: anywhere; }
+.needs .tick { margin: 8px 2px 0 8px; } .needs .tick::after { width: 32px; } .needs .what { flex: 1; min-width: 0; padding: 7px 8px; border: 0; border-radius: 10px; background: none; text-align: left; } .needs .what:focus-visible { outline-offset: -2px; }
+.needs :is(b, li small) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.4; font-weight: 400; } .needs li small { margin-top: 1px; }
+.needs .below { height: 22px; margin: auto -8px 0; padding: 0 8px 0 38px; } .needs .below[hidden] { display: block !important; visibility: hidden; }  /* its room is kept, so nothing moves */
+.pop:has(.chat) { width: 440px; max-width: calc(100vw - 16px); padding: 16px; } .chat h3 { margin-bottom: 8px; font: 500 17px/1.35 var(--display); overflow-wrap: anywhere; } .chat p { padding: 0; } .chat .prose { font-size: 13px; line-height: 1.5; }
+.chat .small { margin: 16px 0 6px; } .chat .mono { padding: 8px 10px; border-radius: 10px; background: var(--raised); font: 12px/1.5 var(--mono); overflow-wrap: anywhere; } .chat footer { display: flex; gap: 8px; margin-top: 12px; }
+.chat .btn { width: auto; min-height: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; } .chat .btn:not(.primary, :hover) { background: var(--card); } .chat .btn.primary { border-color: transparent; background: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.tile { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 6px; height: 56px; padding: 0 6px; border: 1px solid transparent; border-radius: 12px; background: var(--raised); text-align: left; transition: background-color .16s var(--ease), border-color .16s var(--ease); }
+.tile > span { min-width: 0; } .tile b { display: block; font-weight: 500; line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tile small { font-size: 11px; white-space: nowrap; } .tile i { font-style: normal; color: var(--ink); font-weight: 500; }
+.tile .tree { width: 42px; height: 46px; align-self: end; } .tile .mound { fill: color-mix(in oklab, var(--ink) 16%, transparent); }
+.tile:hover { border-color: color-mix(in srgb, var(--ink) 18%, transparent); }
+.tile[aria-pressed=true] { background: color-mix(in oklab, var(--lit) 23%, var(--card)); border-color: color-mix(in oklab, var(--lit) 60%, transparent); }
+.tile[data-skip] { opacity: .65; }
+
+/* Held down, as the buttons in app.css: at once, and only the ground. A ring is half lit */
+:is(.tile, .events .usual, .events .more, .below):active, .today li:not(.first):has(> button:not(.tick):active), .needs li:has(> .what:active) { background: color-mix(in oklab, var(--raised), var(--ink) 12%); color: var(--ink); transition: none; } :is(.tile, .today li > button, .needs li > button):active small { color: inherit; }
+.today .first:has(> .what:active) { background: color-mix(in oklab, var(--first), var(--ink) 20%); } :is(.today, .needs) .tick:active:not([aria-disabled]) { background: color-mix(in srgb, var(--lit) 50%, transparent); }
+@media (max-height: 820px) { .tile { height: 50px; } }
+
+.late ul { margin: 12px 0 0; } .late li { padding: 7px 0; border-top: 1px solid var(--line); } .late li b { font-weight: 500; } .late label { display: block; } .late input { margin-right: 8px; }

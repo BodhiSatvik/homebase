@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Homebase, from the terminal. It only sorts the words; the work is done elsewhere."""
+import os
+import sys
+
+from hb import config
+
+LIST = """Homebase, from the terminal. After ./homebase you can type:
+
+  demo [--app]     shows Homebase with made-up data in your browser. demo --app builds the app first and opens it in its own window
+  setup            puts Homebase on this Mac, or updates it. It asks before it changes anything. setup --tickets adds a board that fills itself with tickets, and setup --help lists the rest
+  run              opens your own Homebase in the browser until you press Ctrl-C. Use it where the app can't be built
+  page             lists your own pages. page reading "Reading" makes one. With --url http://127.0.0.1:PORT/ it's a tab for a program that already runs on this Mac
+  check            tells you in a few seconds what's wrong and how to fix it
+  look reading     opens a page by day and by night and saves two pictures. look --url http://127.0.0.1:PORT/ does that for another program
+  test [home …]    tests these pages with real clicks, or everything if you don't name any. test window tests the app itself
+  ticket "words"   makes a ticket. Without words, it checks your notes file and your tracker right now and tells you what it found
+  hooks            explains how every Claude chat on this Mac can make a ticket, and what the ticket keeps. Then: hooks on, hooks off
+  tidy             explains how Claude can give new tickets better titles once a day, what it gets to see and what it costs. Then: tidy on, tidy off, tidy now, tidy undo
+  paper            has Claude read the web for your topics and write the next issue of the paper. It tells you the price first and waits for your yes
+  remove           takes the app, its hooks and the daily tidy-up off this Mac, and tells you where your own files are. Those stay"""
+OWN = [config.PYTHON, "-m"]
+WORDS = {"": [sys.executable, "-m", "hb.command.issue"], "demo": [config.PYTHON, "server.py", "--demo", "--open"], "demo --app": ["shell/demo.sh"], "run": [config.PYTHON, "server.py", "--open"], "check": [*OWN, "hb.command.check"], "remove": [*OWN, "hb.command.remove"], "hook": [*OWN, "hb.command.hook"]}  # the last is for Claude Code alone, so the list leaves it out
+MORE = {"test": ["tests/all.sh"], "setup": [sys.executable, "-m", "hb.command.setup"], **{word: [*OWN, f"hb.command.{word}"] for word in ("page", "look", "ticket", "hooks", "tidy", "paper")}}  # these take words of their own. Setup runs on whatever Python there is, so that it can say when Apple's isn't there
+
+if __name__ == "__main__":
+    first, *rest = sys.argv[1:] or [""]
+    run = [*MORE[first], *rest] if first in MORE else WORDS.get(" ".join(sys.argv[1:]))
+    if not first or not run:
+        print(LIST, flush=True)
+    if not run:
+        sys.exit(2)
+    os.chdir(config.ROOT)
+    os.execv(run[0], run)

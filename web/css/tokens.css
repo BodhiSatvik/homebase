@@ -1,0 +1,25 @@
+/* Eight colour settings, one neutral ramp and one accent each. tests/js/contrast.test.mjs checks every one. */
+:root, [data-colour=mist] { --bg: #e9edef; --card: #fbfcfc; --raised: #dfe5e8; --ink: #15212a; --ink2: #4b5a64; --ink3: #53616b; --accent: #1b6682; --on-accent: #ffffff; --need: #824a05; color-scheme: light; }
+[data-colour=paper]    { --bg: #edeae4; --card: #fbfaf7; --raised: #e3ded5; --ink: #23201b; --ink2: #585248; --ink3: #60594e; --accent: #8f4419; --on-accent: #ffffff; --need: #824a05; color-scheme: light; }
+[data-colour=sage]     { --bg: #e5ebe3; --card: #f9fbf8; --raised: #d9e2d6; --ink: #1a251c; --ink2: #495a4d; --ink3: #516255; --accent: #356243; --on-accent: #ffffff; --need: #824a05; color-scheme: light; }
+[data-colour=rose]     { --bg: #f0e8e9; --card: #fdf9f9; --raised: #e7dadc; --ink: #2a1c1f; --ink2: #614e53; --ink3: #69565d; --accent: #9b3853; --on-accent: #ffffff; --need: #824a05; color-scheme: light; }
+[data-colour=graphite] { --bg: #141415; --card: #1b1b1d; --raised: #28282b; --ink: #ededed; --ink2: #ababb0; --ink3: #929298; --accent: #e3a44f; --on-accent: #1d1508; --need: #f58f84; color-scheme: dark; }
+[data-colour=night]    { --bg: #0b1018; --card: #121924; --raised: #1e2735; --ink: #e9edf5; --ink2: #a6b1c3; --ink3: #8a96aa; --accent: #86b4e6; --on-accent: #0b1520; --need: #f58f84; color-scheme: dark; }
+[data-colour=pine]     { --bg: #0e1411; --card: #151d19; --raised: #212c26; --ink: #e8eee9; --ink2: #a5b3aa; --ink3: #89988f; --accent: #8fc49a; --on-accent: #0c1710; --need: #f58f84; color-scheme: dark; }
+[data-colour=plum]     { --bg: #141017; --card: #1d1722; --raised: #2b2231; --ink: #efe9f1; --ink2: #b3a6ba; --ink3: #998ba1; --accent: #d79ac4; --on-accent: #1f0f1a; --need: #f58f84; color-scheme: dark; }
+
+/* picked: the part of a switch that is on. over: a button that stands on the picture, with its edge. By day both are the card; by night that would be a hole in the strip and nothing on the sky. over-held: how much ink such a button takes on under a press. More by night, where it has some already */
+:root { --first: var(--accent); --on-first: var(--on-accent); --picked: var(--card); --over: var(--card); --over-held: 12%; --edge: transparent; }
+:is([data-colour=graphite], [data-colour=night], [data-colour=pine], [data-colour=plum]) { --first: color-mix(in oklab, var(--accent) 24%, var(--card)); --on-first: var(--ink); --picked: color-mix(in oklab, var(--raised), var(--ink) 16%); --over: color-mix(in oklab, var(--raised), var(--ink) 7%); --over-held: 20%; --edge: color-mix(in srgb, var(--ink) 14%, transparent); }
+:root {
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --lit: #ffb657;
+  --display: ui-serif, "New York", Georgia, serif;
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --rail: 80px;
+}
+[data-type=iowan]  { --display: "Iowan Old Style", Charter, Georgia, serif; }
+[data-type=avenir] { --display: "Avenir Next", sans-serif; --text: "Avenir Next", sans-serif; }
+@media (prefers-contrast: more) { :root { --line: color-mix(in srgb, var(--ink) 55%, transparent); --edge: var(--line); --ink3: var(--ink2); } }

@@ -1,0 +1,32 @@
+.settings { max-width: 1240px; }
+.settings .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.settings .panel { padding: 20px 24px 24px; } .settings .panel h2 { margin: 24px 0 10px; } .settings .panel h2:first-child { margin-top: 0; }
+.settings button:not(.btn) { position: relative; }
+
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.scenes > button { padding: 0; border: 0; background: none; text-align: left; } .scenes b { display: block; margin-top: 6px; font-weight: 400; color: var(--ink2); } .scenes [aria-pressed=true] b { color: var(--ink); font-weight: 500; }
+.scenes .scene { position: relative; inset: auto; display: block; aspect-ratio: 16 / 10; border-radius: 12px; pointer-events: none; } .scenes [aria-pressed=true] .scene { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+
+.colours { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.colours button { padding: 0; border: 0; background: none; font-size: 12px; line-height: 1.3; color: var(--ink2); } .colours [aria-pressed=true] { color: var(--ink); font-weight: 500; }
+.colours i { position: relative; display: block; height: 52px; margin-bottom: 6px; border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.colours s { position: absolute; left: 22%; right: 22%; top: 26%; bottom: -4px; border-radius: 6px 6px 0 0; background: linear-gradient(to right, var(--accent) 0 5px, var(--card) 0); } .colours u { position: absolute; inset: 0 0 0 50%; background: var(--bg); }
+.colours [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ring); } .colours { --ring: var(--accent); } .colours i { --ring: inherit; }
+
+/* Until the app has said what the Mac wears it would only ever be Mist */
+:root:not([data-mac]) .colours [data-value=mac]:not([aria-pressed=true]) { display: none; }
+
+.accents { display: flex; align-items: center; gap: 8px; } .accents button { width: 32px; height: 32px; padding: 4px; border: 0; border-radius: 50%; background: none; }
+.accents i { display: block; height: 24px; border-radius: 50%; background: var(--c, conic-gradient(#1b6682 0 50%, #86b4e6 0)); } .accents [aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--ink); }
+.any { position: relative; display: flex; } .any i { background: var(--c, conic-gradient(#b23a55, #b35a1f, #6b6a1e, #2f7a5c, #1b6682, #3d5fc4, #7a4fa3, #b23a55)); }
+.any input { position: absolute; inset: 0; width: 32px; height: 32px; opacity: 0; pointer-events: none; } .accents small { margin-left: 8px; }
+
+.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .types button { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: none; text-align: left; } .types b { display: block; font-size: 20px; font-weight: 500; line-height: 1.3; white-space: nowrap; } .types [aria-pressed=true] { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; }
+
+.checks { display: grid; gap: 2px; } .checks.two { grid-template-columns: 1fr 1fr; } .checks label { display: flex; align-items: center; gap: 8px; min-height: 28px; } .checks i { width: 10px; height: 10px; border-radius: 3px; } .checks small { margin-left: auto; color: var(--ink3); }
+.settings .field { display: block; margin-top: 12px; } .shows p { max-width: 46ch; margin-bottom: 10px; }
+.shows .acts { display: flex; gap: 8px; margin-top: 10px; }
+
+.shows .text { overflow-wrap: anywhere; } .shows .mono { font-family: var(--mono); } .heard li { display: grid; grid-template-columns: 84px minmax(0, 1fr); padding: 3px 0; } .heard b { font-weight: 500; color: var(--ink); } .shows p.came { margin: 12px 0 0; } .came .btn { margin-left: 8px; }
+/* In half a screen: five colors in a row and one type face, or their names run into each other */
+@media (max-width: 1100px) { .colours { grid-template-columns: repeat(5, minmax(0, 1fr)); } .types { grid-template-columns: 1fr; } .accents { flex-wrap: wrap; } .accents button { flex: none; } }

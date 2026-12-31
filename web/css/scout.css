@@ -1,0 +1,78 @@
+@import url(paper.css);
+
+/* The front page: the story, the print, and what is worth a weekend */
+.front { display: grid; grid-template-columns: 292px minmax(0, 1fr) 276px; gap: 0 28px; padding-top: 20px; }
+.scout :is(h2, h3, a, summary) { overflow-wrap: anywhere; } .scout h2 { font: 700 36px/1.06 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.letter { margin-top: 14px; font: 15.5px/1.52 var(--display); text-wrap: pretty; }
+.letter > p:first-child::first-letter { -webkit-initial-letter: 3; initial-letter: 3; margin-right: 8px; font-family: var(--name); font-weight: 900; color: var(--accent); }
+.only { margin-top: 16px; padding-top: 12px; border-top: var(--rule); font-size: 13px; line-height: 1.5; text-wrap: pretty; } .only b { display: block; font-weight: 600; }
+.scout figure { margin: 0; } .art { position: relative; height: 392px; } .print { display: block; width: 100%; height: 100%; overflow: hidden; } .beam { transition: opacity .8s var(--ease); }
+.scout figcaption { margin-top: 8px; font: 14px/1.45 var(--display); } .scout figcaption span { color: var(--ink2); }
+.firefly { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.firefly i { position: absolute; left: 11px; top: 9px; width: 6px; height: 9px; border-radius: 3px 3px 4px 4px; background: linear-gradient(#2b2433 58%, #ffd45e 58%); } .firefly.out { z-index: 5; } .firefly.out i { background: #ffd45e; }
+.front > aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; } .story { min-width: 0; }
+
+.pickbox .prose { margin-top: 10px; font-size: 13px; line-height: 1.5; text-wrap: pretty; } .pickbox .prose p + p { margin-top: 8px; } .pickbox .marks { flex-wrap: nowrap; margin: 10px -12px 0 -7px; } .pickbox .marks button { padding: 0 6px; white-space: nowrap; }
+
+/* What the box can't hold runs on below it, over the whole page */
+.on { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: 274px; gap: 28px; margin-top: 24px; } .on .prose { font-size: 13.5px; text-wrap: pretty; }
+.box .why { font: 17px/1.45 var(--display); }  /* alone in the box, so it may speak up */
+
+/* The picks: one long story and the shorter ones beside it */
+.picks { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px 24px; margin: 24px 0 -6px -24px; padding-bottom: 6px; overflow: clip; } .picks::before { content: ""; grid-column: 1 / -1; margin: 0 0 -8px 24px; border-top: var(--rule); }
+.pick { position: relative; display: flex; flex-direction: column; min-width: 0; padding-left: 24px; } .pick::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; border-left: 1px solid var(--line); }  /* the first of a row has its line outside the box, where it is cut off */
+.of1 { grid-template-columns: 1fr; } .of2 { grid-template-columns: 1.3fr 1fr; } .of4 { grid-template-columns: 1.25fr 1fr 1fr 1fr; } .of0 { display: none; }
+:is(.of5, .of7, .of8) { grid-template-columns: repeat(6, 1fr); } :is(.of5, .of7, .of8) .pick { grid-column: span 2; } :is(.of5, .of7, .of8) .pick:nth-of-type(-n + 2), .of7 .pick:nth-of-type(n + 6) { grid-column: span 3; }
+.no { font: 900 32px/1 var(--name); color: var(--hue); } .pick h3, .rows h3 { margin-top: 6px; font: 700 20px/1.15 var(--display); } .pick:first-child h3 { font-size: 28px; }
+.scout h3 a { color: inherit; text-decoration: none; } .scout h3 a:hover { text-decoration: underline; text-decoration-color: var(--hue); text-underline-offset: 3px; }
+.meta, .via { margin-top: 4px; font-size: 12px; color: var(--ink2); } .via { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.pick .prose { margin-top: 8px; font-size: 13.5px; line-height: 1.52; text-wrap: pretty; } .pick .prose > * + * { margin-top: 8px; } .pick:first-child .prose { font: 15.5px/1.52 var(--display); }
+.pick .try { padding: 10px 12px; border-radius: 4px; background: var(--card); }
+
+.pick .marks { margin-top: auto; padding-top: 12px; }
+[data-state=no] :is(h3, .prose, .about, .no) { color: var(--ink2); }
+
+/* The list that waits */
+.scout section > header { display: flex; align-items: baseline; gap: 16px; padding-bottom: 8px; border-bottom: var(--rule); } .scout section > header h2 { font: 900 28px/1.1 var(--name); letter-spacing: -.01em; } .scout section > header p { margin-left: auto; color: var(--ink2); }
+.waiting, .back, .games { margin-top: 48px; scroll-margin-top: 36px; } .asks { display: flex; align-items: flex-start; gap: 16px 32px; padding: 14px 0; } .asks form { display: flex; gap: 8px; } .asks > form { flex: 0 0 380px; }
+.topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 32px; } .topics ul { display: contents; } .topics li { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; background: var(--card); font-size: 12px; }
+.topics li button { display: grid; margin: 0 -6px 0 2px; padding: 3px; border: 0; background: none; color: var(--ink2); } .topics li .icon { width: 14px; height: 14px; } .topics input { width: 132px; } .topics :is(input, .btn) { height: 28px; font-size: 12px; }
+.rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; } .rows li { position: relative; padding: 12px 0 14px; border-bottom: 1px solid var(--line); } .rows li:not(:nth-child(3n + 1))::before { content: ""; position: absolute; left: -24px; top: 0; bottom: -1px; border-left: 1px solid var(--line); }  /* not columns: those balance themselves anew when a field opens, and the row would jump */ .rows h3 { margin: 0; font-size: 17px; } .about { margin-top: 4px; font-size: 13px; line-height: 1.45; }
+.does { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; } .quiet { padding: 0; border: 0; background: none; font-size: 12px; color: var(--ink2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .quiet:hover { color: var(--ink); } .rows .icon { width: 14px; height: 14px; margin: 0 4px -3px 0; }
+.scout details { margin-top: 12px; } .scout summary { margin-left: -4px; font-weight: 600; } .scout summary .num { margin-left: 4px; font-weight: 400; color: var(--ink2); } .aside .prose { margin-top: 8px; font-size: 13px; max-width: 80ch; }
+
+/* The user's week in one line: seven lanterns, and what is known */
+.days { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 24px 56px; margin-top: 28px; padding: 18px 0; border-block: var(--rule); --p-paper: var(--card); --p-near: var(--ink2); }
+.days h2 { font: 900 22px/1.1 var(--name); } .days p { margin-top: 4px; color: var(--ink2); } .days ol { display: flex; gap: 12px; } .days ol li { width: 44px; text-align: center; } .days .lantern { display: block; width: 32px; margin: 0 auto 2px; } .days b { display: block; font: 700 17px/1.2 var(--display); } .days .partly b { font-weight: 400; color: var(--ink2); } .days .unknown .lantern { opacity: .45; } .days ol + p { width: 0; min-width: 100%; margin-top: 8px; padding: 0 6px; text-wrap: balance; } .days .raft { display: none; } .days .unknown small { display: block; font-size: 11px; line-height: 1.2; }
+.days > ul { display: grid; gap: 4px; line-height: 1.4; text-wrap: pretty; }
+
+/* The games. Each has its own sign above it, and one plain size of words */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 20px; align-items: start; }
+.tease { min-height: 84px; } .tease li { margin-top: 6px; } .tease button { display: flex; align-items: baseline; justify-content: space-between; width: 100%; height: 22px; padding: 0; border: 0; background: none; font-size: 12px; } .tease b { font: 700 15px/1.2 Rockwell, var(--name); } .tease li:nth-child(2) b { font-family: Futura, var(--name); } .tease li:nth-child(3) b { font: 400 20px/1 SignPainter, var(--name); } .tease button:hover { color: var(--accent); }
+.game { display: flex; flex-direction: column; min-height: 440px; } .game header { display: flex; align-items: center; gap: 10px; } .game header svg { width: 30px; fill: none; stroke: var(--hue); stroke-width: 2.4; stroke-linejoin: round; } .game h3 { font-size: 26px; line-height: 1.1; }
+h3.steps { font-family: Rockwell, var(--name); } h3.six { font-family: Futura, var(--name); } .game h3.week { font: 400 36px/.9 SignPainter, var(--name); } .rules { margin-top: 8px; line-height: 1.5; text-wrap: pretty; } .game footer { display: flex; gap: 4px; margin: auto 0 -6px -12px; padding-top: 12px; }
+.says { min-height: 20px; margin-top: 12px; font-weight: 600; color: var(--accent); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .way { position: relative; display: grid; gap: 4px; justify-content: center; margin-top: 16px; } .tiles { display: flex; gap: 4px; }
+.tiles i, .step { width: 36px; height: 34px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--bg); font: 700 18px/1 Rockwell, var(--name); text-align: center; text-transform: uppercase; } .tiles i { padding-top: 9px; } .tiles .new { background: var(--accent); color: var(--on-accent); } .goal .tiles i { border-style: dashed; } .step::placeholder { color: var(--ink2); font-weight: 400; } .rung .tiles i { border-color: var(--line); background: none; }
+.scout .step { width: 156px; height: 34px; padding: 0 0 0 calc(16.5px - .5ch); border: 1.5px solid var(--accent); border-radius: 3px; background: var(--card); text-align: left; letter-spacing: calc(40px - 1ch); font-family: Menlo, monospace; font-size: 17px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(6, 40px); justify-content: center; margin-top: 16px; } .scout .grid input { width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 0; background: var(--bg); font: 500 20px/1 var(--display); text-align: center; color: var(--accent); caret-color: transparent; } .scout .grid [readonly] { background: var(--card); color: var(--ink); font-weight: 700; }
+.scout .grid input:nth-child(3n + 1) { border-left: 2px solid var(--ink); } .scout .grid input:nth-child(6n) { border-right: 2px solid var(--ink); } .scout .grid input:nth-child(-n + 6), .scout .grid input:nth-child(n + 13):nth-child(-n + 18), .scout .grid input:nth-child(n + 25):nth-child(-n + 30) { border-top: 2px solid var(--ink); } .scout .grid input:nth-child(n + 31) { border-bottom: 2px solid var(--ink); }
+.scout .grid input:focus { outline: 2px solid var(--accent); outline-offset: -2px; } .scout .grid .twice { background: var(--raised); text-decoration: underline; }
+.ask { margin-top: 20px; } .ask p:first-child { font: 700 20px/1.25 var(--display); text-wrap: balance; } .options { display: grid; gap: 8px; margin-top: 14px; } .game footer span { margin: auto 8px auto auto; font-size: 12px; color: var(--ink2); }
+.options button { min-height: 40px; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--bg); line-height: 1.35; text-align: left; } .options button:not(:disabled):hover { background: var(--raised); } .options button:disabled { cursor: default; border-color: var(--line); color: var(--ink2); }
+.options .right:disabled { border-color: var(--accent); background: var(--accent); color: var(--on-accent); } .options .mine:disabled { text-decoration: line-through; }
+
+/* The issues before this one, as stamps */
+.stamps { display: flex; flex-wrap: wrap; gap: 16px 14px; padding-top: 16px; } .stamps button { position: relative; display: grid; justify-items: center; gap: 1px; padding: 0; border: 0; background: none; }
+.stamp { display: block; padding: 5px; background: radial-gradient(circle at 4px 4px, transparent 2.4px, #fffdf6 2.7px) -4px -4px / 8px 8px; transition: transform .16s var(--ease); } .stamp svg { display: block; width: 70px; height: 78px; } .stamps button:hover .stamp { transform: translateY(-2px); }
+.stamps b { margin-top: 4px; font: 900 15px/1.1 var(--name); } .stamps [aria-current] b { color: var(--accent); }
+.end { margin-top: 48px; padding: 20px 0 0; border-top: 4px double color-mix(in srgb, var(--ink) 88%, transparent); text-align: center; } .end b { display: block; font: 900 20px/1.2 var(--name); } .end p { margin-top: 4px; font: 15px/1.5 var(--display); } .end .btn { margin-top: 12px; } .end code { padding: 2px 8px; border-radius: 6px; font: 13px/1.7 var(--mono); overflow-wrap: anywhere; }
+
+.front.bare { grid-template-columns: minmax(0, 1fr) 276px; } .bare figure { grid-row: 1 / span 2; } .bare .story { grid-area: 1 / 2; margin-bottom: 20px; } .bare > aside { grid-area: 2 / 2; } .front.bare { grid-template-rows: auto 1fr; }
+
+@media (min-width: 1580px) {
+  .front.bare { grid-template-columns: minmax(0, 1fr) 320px; }
+  .front { grid-template-columns: 336px minmax(0, 1fr) 320px; gap: 0 36px; } .art { height: 496px; } .scout .story h2 { font-size: 44px; } .letter { font-size: 17px; } .on { grid-template-columns: 318px; gap: 36px; } .box .why { font-size: 20px; }
+}
+/* In half a screen the print goes on top, under its lamp, and the story and the boxes share the width below it */
+@media (max-width: 1150px) { .front { grid-template-columns: minmax(0, 1fr) 276px; row-gap: 16px; } .front figure { grid-column: 1 / -1; order: -1; } }

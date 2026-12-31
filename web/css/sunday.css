@@ -1,0 +1,37 @@
+@import url(paper.css);
+
+.sunday .picture { height: clamp(200px, 25vh, 320px); margin-top: 20px; overflow: hidden; --thread: color-mix(in oklab, var(--p-near), var(--p-paper) calc(45% * var(--p-dark))); }
+.sunday .scene { background: var(--p-low); } .sunday .now { position: static; grid-area: now; max-width: none; } .now h2 { font: 700 40px/1.06 var(--display); letter-spacing: -.015em; }
+.sunday .wood { fill: var(--p-near); } .sunday .glints { fill: var(--p-shimmer); } .sunday .rope { fill: none; stroke: var(--thread); stroke-width: 1.6; }
+.sunday .bars { fill: #ffb657; opacity: 0; transition: opacity .8s; } .sunday .bars.lit { opacity: 1; }
+
+/* Lanterns hung on the line. Each sways from the point where its thread is tied. */
+.hung { position: absolute; width: var(--w); padding: var(--drop) 0 0; border: 0; background: none; transform: translateX(-50%); }
+.hung .glow { position: relative; display: block; animation: sway 5s ease-in-out var(--d) infinite alternate; transform-origin: calc(var(--w) / 2) calc(-1 * var(--drop)); }
+.hung .glow::after { content: ""; position: absolute; left: calc(50% - .6px); top: calc(-1 * var(--drop)); width: 1.2px; height: calc(var(--drop) + var(--w) * .2); background: var(--thread); }
+.sunday .lantern { position: relative; display: block; width: 100%; overflow: visible; } .sunday .raft { display: none; }
+.hung:hover .paper { fill: color-mix(in oklab, var(--p-paper) 60%, #ffd79a); } .hung.lit:hover .paper { fill: #ffd694; } .hung:active .lantern { transform: scale(.97); }
+.hung:focus-visible { outline: 2px solid #ffc56e; outline-offset: 4px; border-radius: 6px; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+.sunday .desk { display: grid; grid-template: 'now aside' auto 'facts aside' auto 'sheet aside' 1fr / minmax(0, 760px) 304px; justify-content: space-between; gap: 24px 48px; margin-top: 24px; }
+.sunday aside { grid-area: aside; position: sticky; top: 36px; align-self: start; display: flex; flex-direction: column; gap: 28px; max-height: calc(100vh - 56px); }
+.sunday .facts { grid-area: facts; } .sunday .sheet { grid-area: sheet; min-width: 0; } .sunday .prose { font-size: 15px; max-width: 660px; }
+.sunday .part { margin-top: 32px; padding-top: 24px; border-top: var(--rule); } .sunday .part:first-child { margin: 0; padding: 0; border: 0; }
+.sunday .part header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; margin-bottom: 12px; } .sunday .part h2 { font: 700 26px/1.2 var(--display); letter-spacing: -.01em; } .sunday .part h2 + .prose { margin-top: 8px; } .sunday .facts .prose ul { columns: 200px; padding: 0; list-style: none; font-size: 13px; } .sunday .facts li { margin: 0; padding: 3px 0; break-inside: avoid; }  /* in columns, so that the questions stand higher */ .sunday .sheet > .part:first-child { padding-top: 24px; border-top: var(--rule); }
+
+.sunday .field { max-width: 660px; margin-top: 20px; } .sunday .field + .field { margin-top: 24px; } .sunday .field .prose { margin: 0 0 12px 24px; } .sunday .field > small { display: block; margin-top: 6px; }
+.sunday label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 500; font-size: 14px; } .sunday label i { flex: none; width: 16px; height: 18px; }
+.sunday .field :is(input, textarea) { background: var(--card); font-size: 15px; } .sunday .field input { height: 40px; }
+/* The text itself, unseen, gives the box its height, so the field grows with the words and the page never jumps. */
+.grow { position: relative; display: block; } .grow::after, .grow textarea { box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid transparent; font-size: 15px; line-height: 1.5; } .grow.roomy::after { min-height: 90px; }
+.grow::after { content: attr(data-text) " "; display: block; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; } .grow textarea { position: absolute; inset: 0; height: 100%; border-color: var(--line); resize: none; overflow: hidden; }
+
+.said { padding: 2px 0 2px 14px; border-left: 2px solid var(--lit); font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; cursor: auto; } .said.none { border-color: var(--line); color: var(--ink3); }
+.unsaved { margin-bottom: 28px; padding: 16px 20px 20px; border-radius: 12px; background: var(--raised); } .unsaved small { display: block; margin-top: 12px; } .unsaved .said { margin-top: 4px; border-color: var(--need); } .unsaved .btn { margin-top: 16px; }
+
+.sunday .finish { flex: none; display: grid; gap: 12px; } .finish b { font-weight: 600; } .finish .primary { height: 40px; font-size: 15px; } .finish small { margin-top: -4px; text-align: center; }
+.sunday .how { padding-top: 12px; border-top: var(--rule); } .sunday aside h2 { font: 700 18px/1.25 var(--display); }
+.sunday .rock { fill: var(--p-near); } .sunday .rocky rect { fill: var(--p-near); opacity: .45; }
+
+@media (min-width: 1580px) { .sunday .desk { grid-template: 'now now aside' auto 'facts sheet aside' 1fr / 300px minmax(0, 760px) 304px; } .sunday .sheet > .part:first-child { padding: 0; border: 0; } }

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["HOMEBASE_PORT=8790", "/usr/bin/python3", "server.py", "--demo"],
+      "port": 8790,
+      "url": "http://127.0.0.1:8790"
+    }
+  ]
+}

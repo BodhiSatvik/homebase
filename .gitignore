@@ -1,0 +1,10 @@
+data/
+/local/
+build/
+__pycache__/
+.DS_Store
+todo.md
+.audit/
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/

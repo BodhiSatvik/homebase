@@ -10,7 +10,7 @@ from hb.command import own
 from hb.store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
-MOST = {"AGENTS.md": (60, 4000), "README.md": (90, 5000), "CONTRIBUTING.md": (40, 2500), "docs/work-os.md": (110, 9000), "docs/design.md": (90, 4000), "docs/add-a-page.md": (60, 4000), "docs/paper.md": (80, 5000), "docs/paper-example.md": (45, 3000)}  # lines, characters
+MOST = {"AGENTS.md": (60, 4000), "README.md": (90, 5000), "CONTRIBUTING.md": (40, 2500), "docs/work-os.md": (110, 9000), "docs/design.md": (90, 4000), "docs/add-a-page.md": (60, 4000), "docs/paper.md": (80, 5000), "docs/paper-example.md": (45, 3000), "docs/traps.md": (70, 6500)}  # lines, characters
 
 
 class Docs(unittest.TestCase):

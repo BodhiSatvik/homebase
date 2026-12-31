@@ -28,6 +28,7 @@ You're done when `check` is green, both pictures look right, and the tests of th
 | Tickets, and what makes them | `hb/tickets.py`, `hb/board.py` |
 | The newspaper and Sunday | `docs/paper.md`, `hb/scout.py`, `hb/sunday.py` |
 | The Mac window, its menus, the calendar | `shell/Shell.swift`, then `./homebase setup` |
+| A drag, a key, a focus or a redraw that misbehaves | `docs/traps.md` |
 | Write or fix a test | `tests/e2e/hand.mjs` has everything a test can do, a line about each |
 
 ## Rules

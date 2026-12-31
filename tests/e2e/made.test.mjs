@@ -57,8 +57,9 @@ test('look also takes pictures of a program of your own, which has no page.json 
 test('and it fails if there’s a mistake in the page, with the file and the line', async () => {
   change('page.json', 'Say here in one sentence what this page is for"', 'For the tests", "icon": "list"');
   change('page.js', '  await load();\n', '  await load();\n  setTimeout(() => nowhere.focus());\n');
+  change('page.js', '<button class="btn">Add</button>', '<input type="text" aria-label="Who">');
   change('page.css', '.trial .rows {', '.trial { width: 2000px; }\n.trial .rows {');
   const {status, said} = homebase('look', 'trial');
   assert.equal(status, 1);
-  for (const words of ['This page broke: ReferenceError in local/pages/trial/page.js, line 22. Tell Claude', 'the page scrolls sideways']) assert.ok(said.includes(words), said);
+  for (const words of ['This page broke: ReferenceError in local/pages/trial/page.js, line 22. Tell Claude', 'a form with more than one field has no button', 'the page scrolls sideways']) assert.ok(said.includes(words), said);
 });

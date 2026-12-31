@@ -3,7 +3,7 @@ import {$, html, on, api, redraw, handsOff, failed} from '/js/ui.js';
 
 export default async function mount(el) {
   el.innerHTML = html`<div class="page ID"><header><h1>${NAME}</h1></header>
-    <section class="panel"><ul class="rows"></ul><form><input type="text" aria-label="Add a line" placeholder="Add a line, then press Enter" maxlength="200"></form></section></div>`;
+    <section class="panel"><ul class="rows"></ul><form><input type="text" aria-label="Add a line" placeholder="Add a line" maxlength="200"><button class="btn">Add</button></form></section></div>`;
   const list = $('.rows', el), field = $('input', el);
 
   const draw = ({rows}) => redraw(list, rows.length ? html`${rows.map(r => html`<li><button class="tick" data-tick="${r.id}" aria-pressed="${on(r.done)}" aria-label="Done: ${r.title}"></button><span class="text">${r.title}</span></li>`)}`

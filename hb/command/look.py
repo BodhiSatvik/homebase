@@ -23,7 +23,8 @@ const there = () => app.state.settings && document.querySelector(`#page :is(${pa
 for (const end = Date.now() + 8000; Date.now() < end && !there(); ) await wait(50);
 if (app.state.settings) { app.state.settings.light = 'LIGHT'; app.dress(); }
 await wait(600);
-return JSON.stringify({lacks: there() ? null : page.there, says: [...document.querySelectorAll('.lost p, .toast > span:first-child')].map(e => e.innerText)});"""
+const typed = f => [...f.elements].filter(e => e.localName === 'input' && !/^(checkbox|radio|range|color|file|hidden|button|submit|reset)$/.test(e.type));
+return JSON.stringify({deaf: [...document.querySelectorAll('#page form')].some(f => typed(f).length > 1 && ![...f.elements].some(e => e.type === 'submit')), lacks: there() ? null : page.there, says: [...document.querySelectorAll('.lost p, .toast > span:first-child')].map(e => e.innerText)});"""
 
 
 def blind(why, name):
@@ -56,7 +57,7 @@ def wrong(said):
     """What a window said, as sentences."""
     got = json.loads((re.search(r"^js: (\{.*\})$", said, re.M) or [0, "{}"])[1])
     return [line for line in said.splitlines() if re.match("error|rejected|no page|timed out", line)] + [f"the page says: {words}" for words in got.get("says", [])] + [
-        f"nothing on the page matches {got.get('lacks')}, which should show up once its data is there. That’s “there” in page.json"] * bool(got.get("lacks")) + ["the page scrolls sideways, because something on it is too wide"] * ("height: true" in said)
+        f"nothing on the page matches {got.get('lacks')}, which should show up once its data is there. That’s “there” in page.json"] * bool(got.get("lacks")) + ["a form with more than one field has no button, so Enter does nothing there. Put this into it: <button class=\"btn\">Add</button>"] * bool(got.get("deaf")) + ["the page scrolls sideways, because something on it is too wide"] * ("height: true" in said)
 
 
 def opened(id, folder):

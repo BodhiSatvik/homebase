@@ -31,4 +31,6 @@ if __name__ == "__main__":
     if not run:
         sys.exit(2)
     os.chdir(config.ROOT)
+    past = os.environ.get("no_proxy") or os.environ.get("NO_PROXY")
+    os.environ["no_proxy"] = os.environ["NO_PROXY"] = f"{past},127.0.0.1" if past else "127.0.0.1"  # a company's proxy doesn't know the programs on this Mac
     os.execv(run[0], run)

@@ -32,7 +32,7 @@ Open Claude in the tracker's folder and say: "Read section 3 of ~/homebase/docs/
 |---|---|---|---|
 | Quick add, notes, chats, issues, pull requests, every page | 0 | 0 | 0 |
 | The daily tidy-up of 22 tickets (tried) | $0.001 | $0.01 (estimate) | not used |
-| This setup (estimate) | $0.01 | $0.08 | $0.13 |
+| This setup, with a tracker (tried) | $0.01 | $0.08 (estimate) | $0.09 |
 | A page of your own from one sentence (tried on Haiku 5.5) | $0.01 | $0.14 (estimate) | $0.23 (estimate) |
 | An issue of the newspaper (tried) | $0.10 | | $0.11 |
 

@@ -27,6 +27,8 @@ class Base(test_tickets.Base):
         env = mock.patch.dict(os.environ, {"FAKE_CLAUDE": str(self.root / "said")})
         env.start()
         self.addCleanup(env.stop)
+        for name in [name for name in os.environ if name.startswith("CLAUDE")]:  # with those of whoever runs this, such as a login by Bedrock, it would see more
+            del os.environ[name]
         self.store, self.config = Store(self.root / "data"), {**test_tickets.CONFIG, "id": config.ID, "backlog": self.command, "claude": FAKE}
         self.tidy = Tidy(self.board, self.config, self.store)
 

@@ -41,6 +41,8 @@ class Base(unittest.TestCase):
         env = mock.patch.dict(os.environ, {"HOMEBASE_HOME": str(self.root / "home"), "HOMEBASE_LOCAL": str(self.root / "local"), "FAKE_CLAUDE": str(self.root / "said")})
         env.start()
         self.addCleanup(env.stop)
+        for name in [name for name in os.environ if name.startswith("CLAUDE")]:  # with those of whoever runs this, such as a login by Bedrock, it would see more
+            del os.environ[name]
 
     def set(self, **config):
         (self.root / "local/config.json").write_text(json.dumps(config))

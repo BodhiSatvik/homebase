@@ -1,10 +1,12 @@
 """./homebase as somebody types it. What opens the browser is a stand-in, which writes the address down."""
+import http.server
 import json
 import os
 import re
 import signal
 import subprocess
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
@@ -74,6 +76,15 @@ class Check(Typed):
         said.write_text(json.dumps({"name": "Reading", "says": "What I read", "there": ".rows li", "icon": "book"}))
         code, lines = self.check("/usr/bin:/bin")  # where there is no Node
         self.assertEqual((code, [re.sub(r"\d+", "N", line)[:46] for line in lines]), (0, ["· graphs: nothing is answering at http://N.N.N", "✓ your page reading", "✓ the documents, the paper and the log, N test", "✓ the server, N tests", "· the page tests didn’t run. They need Node N,"]))
+
+    def test_a_program_on_this_mac_is_asked_past_a_companys_proxy(self):
+        here = http.server.HTTPServer(("127.0.0.1", 0), type("No", (http.server.BaseHTTPRequestHandler,), {"log_message": lambda *said: None}))  # it says no to every address, so it's there
+        threading.Thread(target=here.serve_forever, daemon=True).start()
+        self.addCleanup(lambda: (here.shutdown(), here.server_close()))
+        env = {**self.env, "HOMEBASE_LOCAL": str(self.at / "local"), **{name: "http://127.0.0.1:9" for name in ("http_proxy", "HTTP_PROXY")}}
+        said = subprocess.run([ROOT / "homebase", "page", "prs", "PRs", "--url", f"http://127.0.0.1:{here.server_port}/"], env=env, capture_output=True, text=True).stdout
+        self.assertIn("✓ PRs works", said)
+        self.assertNotIn("Nothing is answering", said)
 
     def test_what_failed_is_named_with_its_place_and_its_reason(self):
         self.assertEqual(failed("""..F

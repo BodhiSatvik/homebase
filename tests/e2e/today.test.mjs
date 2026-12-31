@@ -820,7 +820,7 @@ test('an empty day says so in a sentence, and the field is still there', async (
   await open('home');
   await ask(async () => { const real = window.fetch, bridge = window.fakeBridge; window.fakeBridge = a => (a.op === 'calendar.events' ? {at: new Date().toISOString(), items: []} : bridge(a));
     window.fetch = async (url, ...rest) => { const got = await real(url, ...rest); if (url !== '/api/home') return got; const d = await got.json(); d.plans.today.rows = []; d.events.items = []; return Response.json(d); }; (await import('/js/app.js')).refresh(); });
-  await see('Nothing for today. Type one below, or keep it free.', '.today');
+  await see('Nothing for today. Add a task below, or keep the day free.', '.today');
   assert.deepEqual(await titles(), []);
   await click('Add to today');
 });

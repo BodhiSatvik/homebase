@@ -1,6 +1,7 @@
 // Week: seven skies side by side, each painted with its own day's light, and the events on them.
 import {$, $$, html, api, icon, failed, clock, dayName, dayAfter, stamp, redraw, onSize, ymd, handsOff} from '../ui.js';
 import {minuteNow, quickAdd} from '../app.js';
+import {inApp} from '../bridge.js';
 import {eventsBetween, details, books} from '../schedule.js';
 import {columns, wasRead, silent, said, FROM, TO} from '../day.js';
 import {paletteAt, inkOn} from '../light.js';
@@ -43,8 +44,9 @@ export default async function mount(el, {monday, again} = {}) {
     if (here && document.activeElement === back) $('[data-by="7"]', el).focus();  // a button that is off can't keep the keyboard
     back.disabled = here;
     $('h1', el).textContent = `${dayName(from, {month: 'long', day: 'numeric'})} – ${dayName(last, from.slice(0, 7) === last.slice(0, 7) ? {day: 'numeric'} : {month: 'long', day: 'numeric'})}`;
-    const {phone} = week, about = source === 'none' ? 'No calendar yet' : last >= today && 'Click an empty hour to add something';
-    $('.week header p', el).textContent = [about, silent(week.days, phone, today) && `Phone data through ${dayName(phone, {month: 'short', day: 'numeric'})}`].filter(Boolean).join(' · ') || '\u00a0';
+    const {phone} = week, about = source === 'none' ? html`No calendar yet${inApp && html`. <a href="#/home" data-go="home">Connect it on Home</a>`}` : last >= today && 'Click an empty hour to add something';
+    const says = [about, silent(week.days, phone, today) && `Phone data through ${dayName(phone, {month: 'short', day: 'numeric'})}`].filter(Boolean);
+    redraw($('.week header p', el), html`${says.length ? says.map((part, i) => html`${i > 0 && ' · '}${part}`) : '\u00a0'}`);
     const tall = ($('.skies', el).clientHeight - 66) / 17;  // pixels to an hour: a time only shows where there is room for a second line
     $('.week header p', el).title = note ?? '';
 
@@ -60,7 +62,7 @@ export default async function mount(el, {monday, again} = {}) {
         return html`<section class="day-col ${day === today && 'today'} ${day < today && 'gone'}" aria-label="${dayName(day)}">
           <h2><span>${dayName(day, {weekday: 'short'})}</span><b>${+day.slice(8)}</b>${lit !== null && html`<i class="lit-row" role="img" aria-label="${says}" title="${says}">${Array.from({length: week.of - unknown}, (_, i) => html`<u class="${i < lit && 'on'}"></u>`)}</i>`}</h2>
           <div class="all-day">${all.slice(0, 2).map((e, i) => html`<button data-id="${day} ${e.id}" data-all="${n}.${i}" aria-haspopup="menu" title="${e.title}">${e.title}</button>`)}${all.length > 2 && html`<button data-all="${n}.rest" aria-haspopup="menu">+${all.length - 2}</button>`}</div>
-          <div class="sky" data-sky="${day}" style="--sky:${sky(sun)}">${!wasRead(week, day) && html`<p>Not loaded</p>`}
+          <div class="sky" data-sky="${day}" style="--sky:${sky(sun)}">${source !== 'none' && !wasRead(week, day) && html`<p>Not loaded</p>`}
             ${usual.map((r, i) => card(r, i, 'usual'))}${cards.map((r, i) => card(r, i, 'event'))}${day === today && html`<hr style="top:${at(Math.min(TO, Math.max(FROM, minuteNow())))}">`}</div></section>`;
       })}<button class="slot" hidden tabindex="-1" aria-hidden="true"></button>`);
     if (now === drawn) return;

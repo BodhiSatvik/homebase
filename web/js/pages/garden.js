@@ -95,7 +95,7 @@ export default async function mount(el, args) {
     redraw(box, html`<header><div><h2>${h.name}</h2><small>${kind[0].toUpperCase() + kind.slice(1)} · ${t.name}${h.own && state.settings.loop ? ' · only on this Mac' : ''}${h.hidden ? ' · hidden' : ''}</small></div>
         <button class="btn plain square" data-more aria-haspopup="menu" aria-label="Change ${h.name}">${icon('more')}</button></header>
       <dl><div><dt>Current streak</dt><dd>${plural(s.n, unit)}${s.resting && html` <small>resting</small>`}</dd></div><div><dt>Best streak</dt><dd>${plural(s.best, unit)}</dd></div>
-        <div><dt>This week</dt><dd>${h.week.done === null ? html`<small>Not known since ${short(garden.phone)}</small>` : `${h.week.done} of ${h.week.target}`}</dd></div><div><dt>${t.next ? `To ${t.next.name}` : 'Fully grown'}</dt><dd>${t.next ? html`${t.next.at - t.done} <small>more ${t.next.at - t.done === 1 ? 'day' : 'days'} done</small>` : plural(t.done, 'day')}</dd></div></dl>
+        <div><dt>This week</dt><dd>${h.week.done === null ? html`<small>Not known since ${short(garden.phone)}</small>` : `${h.week.done} of ${h.week.target}`}</dd></div><div><dt>${t.next ? `Next: ${t.next.name}` : 'Fully grown'}</dt><dd>${t.next ? html`${t.next.at - t.done} <small>more ${t.next.at - t.done === 1 ? 'day' : 'days'}</small>` : plural(t.done, 'day')}</dd></div></dl>
       <div class="days" aria-label="26 weeks of ${h.name}"><i></i>${['M', '', 'W', '', 'F', '', 'S'].map(d => html`<i>${d}</i>`)}
         ${weeks.map((week, w) => { const first = week.find(d => d.endsWith('-01') && d <= garden.today) ?? (w === 0 ? week[0] : null); return html`<i class="month">${first && (w > 0 || !weeks[1].concat(weeks[2]).some(d => d.endsWith('-01'))) && dayName(first, {month: 'short'})}</i>${week.map(cell)}`; })}</div>
       <footer><span><i class="day done"></i>Done</span><span><i class="day skip"></i>Rest day</span><span><i class="day no"></i>Not done</span><span><i class="day"></i>Empty</span>${weeks.flat().some(day => !h.days[day] && unknown(h, day)) && html`<span><i class="day unknown"></i>Not recorded</span>`}<small>Click a day to change it</small></footer>`);
@@ -161,10 +161,10 @@ export default async function mount(el, args) {
     let days = h?.perWeek ?? 7, told = null;
     box.className = 'plant-form';
     box.innerHTML = html`<form><h2>${h ? 'Change this habit' : 'Plant a habit'}</h2><label><span>Name</span><input type="text" maxlength="60" value="${h?.name ?? ''}" required></label>
-      <fieldset><legend>Days a week</legend><span class="seg">${[1, 2, 3, 4, 5, 6, 7].map(n => html`<button type="button" data-n="${n}">${n === 7 ? 'Every day' : n}</button>`)}</span></fieldset>
+      <fieldset><legend>Days a week</legend><span class="seg">${[1, 2, 3, 4, 5, 6, 7].map(n => html`<button type="button" data-n="${n}">${n === 7 ? 'Every day' : n}</button>`)}</span><p class="small" data-rest>You can take one rest day a week, so a full week is 6 days.</p></fieldset>
       ${state.settings.loop && html`<p class="small">This one only lives on this Mac. To check it off on your phone too, add it in Loop instead.</p>`}
       <footer><button type="button" class="btn plain" data-cancel>Cancel</button><button class="btn primary">${h ? 'Save' : 'Plant it'}</button></footer></form>`;
-    const mark = () => $$('[data-n]', box).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === days));
+    const mark = () => { $$('[data-n]', box).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === days)); $('[data-rest]', box).style.visibility = days === 7 ? '' : 'hidden'; };  // hidden it keeps its place, so the buttons below don't jump
     $$('[data-n]', box).forEach(b => { b.onclick = () => { days = +b.dataset.n; mark(); }; });
     $('[data-cancel]', box).onclick = () => box.close();
     $('form', box).onsubmit = async e => {

@@ -91,7 +91,7 @@ export function todo(el, {day, low, put, save, again, alive, beside}) {
       ${across ? html`${left.length > 0 && fold('calendar', `${left.length} left on the calendar`)}${folds.has('calendar') && coming}${earlier}` : html`${earlier}${coming}`}`;
     redraw(list, html`${!across && calendar}
       ${here.map(task)}
-      ${!here.length && html`<li class="note">${events.length ? 'No tasks' : 'Nothing'} for ${which}. Type one below, or keep it free.</li>`}
+      ${!here.length && html`<li class="note">${events.length ? 'No tasks' : 'Nothing'} for ${which}. Add a task below, or keep the day free.</li>`}
       ${away.length > 0 && fold('away', which === 'today' ? `${away.length} off until tomorrow` : `${away.length} off tomorrow’s list`)}${folds.has('away') && away.map(task)}${across && calendar}`);
     list.scrollTop = top;
     field.placeholder = `Add to ${which}`;

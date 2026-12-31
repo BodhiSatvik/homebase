@@ -81,6 +81,7 @@ test('if something fails with the box closed, you hear about it once, and it wai
   assert.equal(await rows(), 'Lunch with Sam, Maren and Lee (Calendar) | Knit (Habit) | call the dentist (Today)');
   await row(1, '[data-kind]');  // a plain line, and back again
   assert.match(await rows(), /^lunch with Sam, Maren and Lee tomorrow 1pm \(Today\)/);
+  await see('Not right? Click Habit to make it a task for today.', '#quick');  // the first row that can still be one
   await row(1, '[data-kind]');
   assert.match(await rows(), /^Lunch with Sam, Maren and Lee \(Calendar\)/);
   await press('esc');

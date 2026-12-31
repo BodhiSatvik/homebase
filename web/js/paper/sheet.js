@@ -26,7 +26,7 @@ const LAMP = `<svg viewBox="0 0 64 100" aria-hidden="true"><g class="rays"><path
 
 /** The top of the paper. `at` is the section that is open; `turn` holds the issues before and after, when there are any. */
 export const masthead = ({day, sun, no, at, waiting, turn = {}}) => html`<header class="mast">
-    <p>${dayName(day)}${sun && html`<br><small>Sun ${clock(`${day}T${sun.rise}`)} to ${clock(`${day}T${sun.set}`)}</small>`}</p>
+    <p>${dayName(day)}${sun && html`<br><small>Sunrise ${clock(`${day}T${sun.rise}`)}, sunset ${clock(`${day}T${sun.set}`)}</small>`}</p>
     <h1>The Lantern <span class="lamp">${raw(LAMP)}</span>Post</h1>
     <p>${no ? `No. ${no}` : 'Before No. 1'}<br><small>Printed for one reader</small></p></header>
   <nav class="bar" aria-label="The paper"><button data-at="front" ${at === 'front' && html`aria-current="true"`}>Front page</button><button data-at="waiting">Still waiting <span class="num">${waiting ?? ''}</span></button>

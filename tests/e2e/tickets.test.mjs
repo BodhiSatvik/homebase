@@ -181,7 +181,7 @@ test('quick add makes a ticket, however long, and a thought for tomorrow is stil
   const row = () => ask(() => document.querySelector('#quick li').innerText.replace(/\s*\n\s*/g, ' | '));
   await quickAdd('oil the gate, and ask Ana for the key');
   assert.equal(await row(), 'oil the gate, and ask Ana for the key | A ticket in To do | Ticket');
-  await see('Click a type to make it a ticket.', '#quick');
+  await gone('Not right?', '#quick');  // it is a ticket already
   await press('enter');
   await see('Added oil the gate, and ask Ana for the key', '#toasts');
   assert.match(its('HB-14'), /^title: oil the gate, and ask Ana for the key\nstatus: To do$/m);
@@ -197,6 +197,7 @@ test('quick add makes a ticket, however long, and a thought for tomorrow is stil
   assert.match(await row(), /99 characters too long\. Split it into two lines \| Ticket$/);
   await ask(() => { const field = document.querySelector('#quick textarea'); field.value = 'pay the harbor tomorrow'; field.dispatchEvent(new Event('input')); });
   assert.equal(await row(), 'pay the harbor | A task for tomorrow | Tomorrow');
+  await see('Not right? Click Tomorrow to make it a ticket.', '#quick');
   await press('enter');
   await soon(() => assert.equal(lines().at(-1), 'pay the harbor'));
   await ask(day => localStorage.setItem('quick', JSON.stringify({unsaved: [{type: 'task', title: 'waited since yesterday', text: 'waited since yesterday tomorrow', day, why: 'x'}]})), TODAY);

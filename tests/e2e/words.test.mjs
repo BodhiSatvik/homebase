@@ -1,7 +1,7 @@
 // Every word can be read: at 4.5 to 1 against what really lies behind it, large ones at 3 to 1. By day, dusk and night, in every scene and every colour.
 import assert from 'node:assert/strict';
 import {OURS} from '../../web/js/rail.js';
-import {test, open, ask, click, clock, colours, early, oneThing, picture, pointAt, press, pressDuring, see, set, size, quickAdd} from './hand.mjs';
+import {test, open, ask, click, clock, colours, early, gone, oneThing, picture, pointAt, press, pressDuring, see, set, size, quickAdd} from './hand.mjs';
 import {faint, ratio} from './ink.mjs';
 
 /** Fails with every faint kind of word there is, once each. */
@@ -166,6 +166,8 @@ test('you can also read what Homebase says about a missing calendar', () => read
     assert.ok(await ask(() => { const line = document.createRange(); line.selectNodeContents(document.querySelector('.now h1')); return line.getBoundingClientRect().right < document.querySelector('.tools').getBoundingClientRect().left; }), 'the headline runs into the words beside it');
     yield await faint(`home without a calendar by ${light} at ${at}, ${wide} wide`);
     await open('week');
+    await see('No calendar yet. Connect it on Home', '.week header');
+    await gone('Not loaded', '.skies');
     yield await faint(`week without a calendar by ${light} at ${at}, ${wide} wide`);
   }
 })()));

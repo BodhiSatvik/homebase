@@ -51,6 +51,7 @@ const PAGES = [
     ['What you check off on your phone shows up here and on Home automatically, once Loop has saved its next backup to the folder.', '.pick .days', {needs: 'loop', find: 'backup sync android'}],
     ['A tree has ten stages. It’s a Sapling after 7 days done and a Giant after 365.', '.pick', {find: 'grow growth seed'}],
     ['One empty day counts as a rest day, and your streak goes on. Two in a row start a new one. A habit for a few days a week counts weeks instead.', '.pick', {find: 'streak miss never twice'}],
+    ['A habit for every day counts to 6 a week, because one rest day is fine. The bold number next to it on Home is your streak: 5d is five days, 5w is five weeks.', '.tiles', {page: 'home', find: '6 of 6 5d w tile number'}],
     ['A streak of 3 brings a few blossoms. A streak of 14 brings them all.', '.plant', {find: 'flowers'}],
     ['While your trees are young you see them up close. The view moves back as the tallest one grows.', '.picture'],
   ]},
@@ -87,8 +88,8 @@ const PAGES = [
     ['A habit’s name checks it off. Anything else becomes a task for today, or for tomorrow if that’s the last word.', null, {needs: 'lines', opens: 'add', find: 'dump task rules'}],
     ['A habit’s name checks it off. Anything else becomes a ticket, or a task for tomorrow if that’s the last word.', null, {needs: 'tickets', opens: 'add', find: 'dump task rules capture'}],
     ['A comma starts the next thing, but two plain thoughts stay together. A new line always starts a new one.', null, {opens: 'add', find: 'several split'}],
-    ['Click a row’s type to make it a task for today instead. The × leaves it out.', null, {needs: 'lines', opens: 'add', find: 'wrong change'}],
-    ['Click a row’s type to make it a ticket instead. The × leaves it out.', null, {needs: 'tickets', opens: 'add', find: 'wrong change'}],
+    ['Not what you meant? Click Calendar, Habit or Tomorrow next to a row to make it a task for today. The × leaves it out.', null, {needs: 'lines', opens: 'add', find: 'wrong change'}],
+    ['Not what you meant? Click Calendar, Habit or Tomorrow next to a row to make it a ticket. The × leaves it out.', null, {needs: 'tickets', opens: 'add', find: 'wrong change'}],
   ], know: [
     ['“Gym 7am every weekday” repeats. “Stretch yesterday” checks off yesterday.', null, {needs: 'events', opens: 'add', find: 'recurring repeat weekly daily'}],
     ['“Buy 2-3 lamps” stays a task. Not every number is a time.', null, {opens: 'add'}],
@@ -132,7 +133,7 @@ export const WHERE = [
   {name: 'Your own pages', path: 'local/pages', says: 'They’re in the folder Homebase runs from. Git ignores them, so an update never touches them.', find: 'code tabs'},
   {name: 'What leaves this Mac', needs: 'lines', path: 'Nothing on its own', says: 'Homebase itself only talks to this Mac. When you ask for an issue of the paper, Claude gets your topics and the names of your finds, and reads the web. Claude Code also tells it your account’s email address. If your calendar is connected, an event you add goes into your Mac’s Calendar, which syncs it like always.', find: 'privacy internet cloud online send claude'},
   {name: 'What leaves this Mac', needs: 'tickets', path: 'Nothing, unless you turned it on', says: 'Homebase itself only talks to this Mac. When you ask for an issue of the paper, Claude gets your topics and the names of your finds, and reads the web. When the daily tidy-up is on, Claude gets the titles of your open tickets and the first words you wrote in new chats. Both times, Claude Code also tells it your account’s email address. If your calendar is connected, an event you add goes into your Mac’s Calendar, which syncs it like always.', find: 'privacy internet cloud online send claude tidy'},
-  {name: 'An update', path: 'update', says: 'Type this in the terminal. When it’s done, it tells you what to press here. Your data stays.', find: 'version upgrade new install git pull reopen'},
+  {name: 'An update', path: 'update', says: 'Type this in the terminal. When it’s done, it tells you what to press here. Your data stays. Changed Homebase yourself? Then open Claude Code in its folder and say “Update Homebase and keep my changes”.', find: 'version upgrade new install git pull reopen conflict merge'},
   {name: 'Something looks wrong', path: 'log', says: 'Press [⌘R] first. If that doesn’t help, quit Homebase and open it again. Then tell Claude which page it was and what you saw. The log says where it broke, and never has your words in it.', find: 'error bug broken crash help fix log problem'},
 ];
 
@@ -150,12 +151,12 @@ export const RULES = [
 const SMALL = new Set('a an and are can do does for how i in is it me my of on or see show the there this to use what when where which with you your'.split(' ')), words = text => text.toLowerCase().match(/[⌘⌥⌃⇧]+[^\s\]]+|[\p{L}\p{N}$]+/gu) ?? [];
 /** Whether a line is true here. `has` is what there is of the things a line can need. */
 export const holds = ({needs}, has = {}) => !needs || !!has[needs];
-/** Everything in the Guide that has the words searched for, the closest first: {from: a chapter's id, says, and where it goes}. `keys` is SHORTCUTS, and `has` as in holds(). A word finds every word it begins, and one with another ending. */
-export function search(text, keys, has) {
+/** Everything in the Guide that has the words searched for, the closest first: {from: a chapter's id, says, and where it goes}. `keys` is SHORTCUTS, and `has` as in holds(): without the app, its own keys are left out. A word finds every word it begins, and one with another ending. */
+export function search(text, keys, has = {}) {
   const bare = w => (w.length > 4 ? w.replace(/(ing|ies|es|ed|s|y|e)$/, '') : w), asked = words(text), told = asked.filter(w => !SMALL.has(w)), wanted = (told.length ? told : asked).map(bare);
   const all = [
     ...CHAPTERS.flatMap(c => [{...c, from: c.id, says: `${c.name}. ${c.says}`}, ...[...c.can, ...c.know].filter(l => holds(l, has)).map(l => ({...l, from: c.id}))]), ...START.map(s => ({...s, from: 'start', says: `${s.name}. ${s.says}`})),
-    ...keys.flatMap(([where, rows]) => rows.map(r => ({from: 'keys', says: r.does, keys: r.keys, find: `${where} ${r.keys.join(' ')} ${r.find ?? ''}`}))), ...ONCE.filter(o => holds(o, has)).map(o => ({...o, from: 'once', says: `${o.name}. ${o.says}`})),
+    ...keys.flatMap(([where, rows]) => rows.filter(r => has.app || !r.app).map(r => ({from: 'keys', says: r.does, keys: r.keys, find: `${where} ${r.keys.join(' ')} ${r.find ?? ''}`}))), ...ONCE.filter(o => holds(o, has)).map(o => ({...o, from: 'once', says: `${o.name}. ${o.says}`})),
     ...WHERE.filter(w => holds(w, has)).map(w => ({from: 'where', says: `${w.name}. ${w.says}`, find: `${w.path} ${w.find}`})), ...RULES.filter(r => holds(r, has)).map(r => ({from: 'rules', says: `${r.name}. ${r.says}`})),
   ].map(entry => {
     const seen = words(entry.says), every = [...seen, ...words(entry.find ?? '')], count = (some, is) => wanted.filter(w => some.some(x => is(x, w))).length;

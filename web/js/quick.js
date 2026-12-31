@@ -70,7 +70,7 @@ export function open({text = '', typed: begun = false} = {}) {
   if (box.open) return;
   told?.remove();  // the box says it now
   box.innerHTML = html`<form><textarea rows="1" placeholder="gym 7am tomorrow, stretch, call the dentist" aria-label="Quick add" autocomplete="off" spellcheck="false"></textarea>
-    <p class="small" role="alert"></p><ul></ul><footer><small>Click a type to make it ${tickets() ? 'a ticket' : 'a task for today'}.</small><button type="button" class="btn plain" data-whole hidden></button><button class="btn primary" disabled>Add</button></footer></form>`;
+    <p class="small" role="alert"></p><ul></ul><footer><small data-other></small><button type="button" class="btn plain" data-whole hidden></button><button class="btn primary" disabled>Add</button></footer></form>`;
   const input = $('textarea', box), list = $('ul', box), go = $('.primary', box), join = $('[data-whole]', box);
   let typed = [], whole = false, out = [], plain = [];  // the words of rows that were left out, and of rows that were turned into a ticket or a line for today
   /** Reads the words again. A row that was left out stays out while its words stand, and one that was turned into a line stays a line while more is typed in it. */
@@ -86,6 +86,8 @@ export function open({text = '', typed: begun = false} = {}) {
   draw = () => {
     const items = [...left.unsaved, ...typed], why = reasons(left.unsaved);
     $('[role=alert]', box).textContent = why && `Not saved: ${why}`;
+    const other = items.find(i => i.type !== 'task' || i.day);
+    $('[data-other]', box).textContent = other ? `Not right? Click ${kind(other)} to make it ${tickets() ? 'a ticket' : 'a task for today'}.` : '';
     list.innerHTML = html`${items.map(row).map(({title, detail, kind}) => html`<li><span><b>${title}</b><small>${detail}</small></span>
       <button type="button" class="kind" data-kind title="Change type">${kind}</button><button type="button" class="btn plain square" data-drop aria-label="Leave out">${icon('close')}</button></li>`)}`;
     go.disabled = !items.length || !items.every(i => row(i).ok);

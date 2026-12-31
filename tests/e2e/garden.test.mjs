@@ -21,7 +21,9 @@ test('you can plant a habit, check it off on Home, rename it and hide it', async
   await open('garden');
   await click('Plant a habit');
   await type('Floss');
+  await see('You can take one rest day a week, so a full week is 6 days.', '.plant-form');
   await click('3', '.plant-form');
+  await gone('one rest day a week', '.plant-form');
   await click('Plant it');
   await see('Floss', '.pick h2');
   await see('0 of 3', '.pick');

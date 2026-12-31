@@ -52,9 +52,12 @@ test('the demo never asks for a calendar, and says that its data is made up', as
   await gone('calendar', '.once');
   await click('Where things are', '.contents');
   await see('Your data Made up, and gone when you quit the demo', '.whereabouts');
-  await see('An update git switch main && git pull && ./homebase setup', '.whereabouts');  // and no folder, because pictures of the demo get shown around
+  await see('An update cd ~/homebase && git switch main && git pull && ./homebase setup', '.whereabouts');  // the README's folder and not its own, because pictures of the demo get shown around
+  await click('Keys', '.contents');
+  await see('Search this guide', '.keys');
+  await gone('over any other app', '.keys');
   await go('Settings');
-  await see(/leaves yours alone\. To get a Homebase of your own, type \S+\/homebase setup in the terminal/, '.shows');
+  await see(/leaves yours alone\. To get a Homebase of your own, type ~\/homebase\/homebase setup in the terminal/, '.shows');
 });
 
 test('your own Homebase has no calendar in a browser: a time makes a task, its row says why, and Week offers no empty hours', async () => {

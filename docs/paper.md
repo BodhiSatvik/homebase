@@ -25,11 +25,11 @@ It stands beside the issues. Homebase writes a line there when you mark a find, 
 The day is when you marked it, and what follows is how it went. The next issue looks for your topics, at most eight.
 
 ## What `./homebase paper` does
-1. It says what will happen and waits for your yes. A try cost 12 cents, and 10 with `--model haiku`. With `--yes` it doesn't ask.
+1. It says what will happen and waits for your yes. A test run cost 12 cents, and 10 with `--model haiku`. With `--yes` it doesn't ask.
 2. It runs Claude Code once (the `claude` that a terminal finds, or that `local/config.json` names), with your login: at most 10 minutes, 40 steps and 50 cents. Claude gets the day, your topics and the names of the finds in all issues so far. What you wrote about them, and what you added yourself, stays here. Claude Code also tells it your account's mail address. It can search the web and open pages there, and neither a file nor a program on this Mac.
-   It is told to pass on nothing about you, but a page could try to talk it into that: into opening an address with your topics or your mail address in it. What step 3 checks comes too late for that, so keep out of your topics what nobody may know.
-3. What comes back is a stranger's text, because every page Claude read had a say in it. So an address is printed only when this run opened it and its page was there, and then letter for letter as it was opened. A find without such an address is left out, and so are the one link and the weekend pick when they are none of the finds that stay. Anywhere else the words stay, the link goes, and in place of a bare address stands “…”. Pictures, HTML and blocks of code become plain words. The command says what it left out.
-4. It writes the file. A text that is no issue is kept as `not-printed-YYYY-MM-DD.md`, which Scout doesn't show.
+   It is told to pass on nothing about you, but a page could try to talk it into that: into opening an address with your topics or your mail address in it. Step 3 can't catch that, so don't put anything secret in your topics.
+3. What comes back is a stranger's text, because any page Claude read could have shaped it. So an address is printed only when this run opened it and its page was there, and then letter for letter as it was opened. A find without such an address is left out, and so are the one link and the weekend pick when they are none of the finds that stay. Anywhere else the words stay, the link goes, and in place of a bare address stands “…”. Pictures, HTML and blocks of code become plain words. The command says what it left out.
+4. It writes the file. If the text isn't an issue, it's saved as `not-printed-YYYY-MM-DD.md`, which Scout doesn't show.
 
 A find is still somebody else's page: look at what a command does before you run it.
 

@@ -34,7 +34,7 @@ Open Claude in the tracker's folder and say: "Read section 3 of ~/homebase/docs/
 | The daily tidy-up of 22 tickets (tried) | $0.001 | $0.01 (estimate) | not used |
 | This setup, with a tracker (tried) | $0.01 | $0.08 (estimate) | $0.09 |
 | A page of your own from one sentence (tried on Haiku 5.5) | $0.01 | $0.14 (estimate) | $0.23 (estimate) |
-| An issue of the newspaper (tried) | $0.10 | | $0.11 |
+| An issue of the newspaper (tried) | $0.10 | | $0.12 |
 
 To spend little: pick the smallest model that does the job before your first message, use `/clear` between tasks, and keep chats short. A chat holds about 20,000 tokens before you've said a word.
 

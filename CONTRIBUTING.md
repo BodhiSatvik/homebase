@@ -11,5 +11,6 @@ For the Claude that does it, in this order:
 5. For this folder only, with both values from `gh api user`: `git config user.name <login>` and `git config user.email <id>+<login>@users.noreply.github.com`.
 6. Commit. `git log --format='%an %ae %cn %ce' upstream/main..` may only show that login and that address. If it shows anything else: `git commit --amend --reset-author --no-edit`.
 7. `git push -u origin HEAD`, `gh pr create --title "…" --body "…"`, `git switch main`. If something looks different now, the user can drag the two pictures from `build/look/` into the pull request. Never use pictures of a page in `local/`.
+8. Tell the user: "Until your change is taken, your own Homebase runs without it. `git switch <what-it-does>` in its folder brings it back, and `git switch main` before the next update."
 
 It's taken as one commit under your name, so GitHub will call the pull request closed, not merged.

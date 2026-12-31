@@ -33,7 +33,7 @@ It tells you what it found, asks one question, and builds the app on your Mac. T
 So far it's only been tried on macOS 27 with Apple silicon. If you try it on something else, please say how it went.
 
 ## Your own pages
-Open Claude Code in the `homebase` folder and say what you'd like to see: "Add a tab that shows my reading list: title and author, what I've read and what comes next." The smallest Claude model does it in about a minute, for a cent or two. Then press ⌘R in Homebase. Your pages stay in `local/`, which is never uploaded.
+Open Claude Code in the `homebase` folder: type `cd ~/homebase && claude` in the terminal. Then say what you'd like to see: "Add a tab that shows my reading list: title and author, what I've read and what comes next." The smallest Claude model does it in about a minute, for a cent or two. Then press ⌘R in Homebase. Your pages stay in `local/`, which is never uploaded.
 
 ## A board that fills itself
 With `~/homebase/homebase setup --tickets` you also get a Kanban board. Each new Claude Code chat puts a ticket on it, and so do your notes, your issues and your pull requests. When Claude stops and waits for you, Home says so. Plain scripts do all of that, so it doesn't cost any tokens.
@@ -45,20 +45,26 @@ To have Claude set it up, say this: "Clone https://github.com/BodhiSatvik/homeba
 - `~/Library/Application Support/local.homebase-app`: your habits, today's list and your settings
 - `~/homebase/local`: your own pages and what setup wrote down
 
-**What leaves your Mac:** nothing, except for two things you turn on yourself. The newspaper and the daily tidy-up ask Claude, and Homebase tells you first what Claude gets to see. Homebase has no password, so while it's open, other programs and accounts on your Mac can read it.
+**What leaves your Mac:** nothing, except for two things you turn on yourself. The newspaper and the daily tidy-up ask Claude, and Homebase tells you first what Claude gets to see. An event you add goes into your Mac's Calendar, which syncs it like always. Homebase has no password, so while it's open, other programs and accounts on your Mac can read it.
 
 ## Something's wrong, or you have an idea
 Type `~/homebase/homebase`, copy the last lines it prints, and [open an issue](https://github.com/BodhiSatvik/homebase/issues/new/choose). Issues are public, so take your pictures in the demo.
 
 ## Change something
-Open Claude Code in the folder and say what you want. The app runs from there, so ⌘R shows it right away. If you'd like to share it: "Read CONTRIBUTING.md and send this change to the project."
+Open Claude Code in the folder, as above, and say what you want. The app runs from there, so ⌘R shows it right away. If you'd like to share it: "Read CONTRIBUTING.md and send this change to the project."
 
 ## Update it, or take it out
+To update it:
 ```
 git -C ~/homebase pull && ~/homebase/homebase setup
+```
+If you've changed Homebase yourself, open Claude Code in the folder instead and say: "Update Homebase and keep my changes."
+
+To take it out:
+```
 ~/homebase/homebase remove
 ```
-`remove` takes the app away and tells you where your own files are. Those stay.
+It asks first, then takes the app away and tells you where your own files are. Those stay.
 
 If you can't build apps on your Mac, or you're on Linux, `~/homebase/homebase run` opens your own Homebase in the browser. It works without the calendar and without quick add from other apps.
 

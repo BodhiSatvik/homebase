@@ -2,7 +2,7 @@
 
 This page has all you need: no other file has to be read first.
 
-A page of the user's own stands in `local/pages/<id>/`. Git ignores that folder, so an update never touches it, and a search skips it: open it by name. `<id>` is 2 to 20 small letters.
+The user's own pages are in `local/pages/<id>/`. Git ignores that folder, so an update never touches it, and a search skips it: open it by name. `<id>` is 2 to 20 small letters.
 
 **A program that already runs on this Mac** needs one command, then ⌘R in Homebase:
 `./homebase page graphs "Graphs" --url http://127.0.0.1:4000/`
@@ -11,7 +11,7 @@ A page of the user's own stands in `local/pages/<id>/`. Git ignores that folder,
 
 **A new page**, in this order:
 
-1. `./homebase page reading "Reading"` makes a small page that works and says where it is: a list with a tick, a field to add a line, and a file it is kept in.
+1. `./homebase page reading "Reading"` makes a small page that works and says where it is: a list you can check off, a field to add a line, and the file it's kept in.
 2. Change its four files into what the user asked for:
 
 | File | What it holds |
@@ -19,7 +19,7 @@ A page of the user's own stands in `local/pages/<id>/`. Git ignores that folder,
 | `page.json` | `name` (at most 14 characters), `says` (one sentence, at most 90), `there` (a selector of what stands on the page once its data is there), `icon` (one of list book chart clock branch drop bell box star people bolt globe) |
 | `page.js` | `export default async function mount(el, args)`: draws the page into `el`, gives back `{refresh}` |
 | `page.css` | Its styles. Every selector begins with `.<id>` |
-| `server.py` | `add(app)`: what it stores and answers, at addresses that begin with `/api/<id>`. `demo(app)`: invented rows for the pictures |
+| `server.py` | `add(app)`: what it stores and answers, at addresses that begin with `/api/<id>`. `demo(app)`: made-up rows for the pictures |
 
 3. `./homebase check`. Do what it says until it is green.
 4. `./homebase look reading`. Open both pictures and look. Change and repeat until they are right.
@@ -31,7 +31,7 @@ A page of the user's own stands in `local/pages/<id>/`. Git ignores that folder,
 - Colors by name only: `--bg --card --raised --ink --ink2 --ink3 --accent --on-accent --line --need` (waits for the user) `--lit` (done). Type sizes: 11 12 13 15 17 22 32 40. Weights: 400 500 600.
 - In `server.py`: `app.store.read(name, default)`, `app.store.write(name, value)`, `with app.store.lock:` around a change. What it stores lies in Homebase's data folder under `pages/<id>/`, not in `local/`. `raise ValueError("words for the user")` refuses.
 
-## What goes wrong most
+## What usually goes wrong
 - A button needs its own `data-` attribute with the row's id in it, or `redraw` can't give the keyboard back.
 - `html` leaves out a bare `false`: write `aria-pressed="${on(x)}"`.
 - The page can't ask another address, not even one on this Mac. Let `server.py` ask it, with a time limit of 3 seconds, and say so when it doesn't answer.

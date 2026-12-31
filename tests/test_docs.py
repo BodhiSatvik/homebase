@@ -47,7 +47,7 @@ class Page(unittest.TestCase):
     def setUp(self):
         text = (ROOT / "docs/add-a-page.md").read_text()
         self.table = text[:text.index("## What a page can use")]
-        self.script, self.classes, self.colours, self.server = re.findall(r"^- (.*)$", text[text.index("## What a page can use"):text.index("## What goes wrong")], re.M)
+        self.script, self.classes, self.colours, self.server = re.findall(r"^- (.*)$", text[text.index("## What a page can use"):text.index("## What usually goes wrong")], re.M)
 
     def test_what_it_takes_from_ui_js(self):
         names = set(re.findall(r"`([\w$]+)(?:\([^`]*\))?`", self.script))

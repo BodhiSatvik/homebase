@@ -22,6 +22,8 @@ You're done when `check` is green, both pictures look right, and the tests of th
 | Folders, ports, the place for the sun | `hb/config.py`: it lists the fields of `local/config.json` |
 | A page looks or acts wrong | `web/js/pages/<id>.js`, `web/css/<id>.css` |
 | The picture on Home, and its light by the hour | `web/js/scenes/`, `web/js/light.js` |
+| The sidebar: its names, order and icons | `web/js/rail.js`, `web/css/app.css` |
+| The hours a day shows, 6 AM to 11 PM | `web/js/day.js`, `web/js/pages/week.js` |
 | Today's list | `web/js/todo.js`, `hb/today.py` |
 | Habits, trees, trophies | `hb/habits.py`, `web/js/tree.js`, `hb/trophies.py` |
 | What quick add understands | `web/js/quickadd.js` |

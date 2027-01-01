@@ -26,5 +26,5 @@ For a Claude in that program's folder. Its actions, its data and its server stay
    ```
 2. Point the program's own colors at these: the page `--hb-bg`, cards `--hb-card`, strips `--hb-raised`, borders `--hb-line`, words `--hb-ink` and `--hb-ink2`, links and the one main button `--hb-accent`, waiting `--hb-need`. Done is a dot in `--hb-lit` next to its word, because as a text color nobody could read it by day.
 3. Titles in `--hb-display`, the rest in `--hb-font` at 13 px. Corners 16 for cards, 10 for controls. Take out shadows, gradients and capitals.
-4. Put 28 px of padding above everything, because that's where the window is dragged. Every button stays where it is.
+4. The window is dragged by its top 28 px, so give the header that much padding at the top (the page, if it has no header). Every button stays where it is.
 5. `~/homebase/homebase look --url http://127.0.0.1:PORT/` saves it in light and dark. Look at both, change, repeat.

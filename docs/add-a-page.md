@@ -5,7 +5,8 @@ This page has all you need: no other file has to be read first.
 The user's own pages are in `local/pages/<id>/`. Git ignores that folder, so an update never touches it, and a search skips it: open it by name. `<id>` is 2 to 20 small letters.
 
 **A program that already runs on this Mac** needs one command, then ⌘R in Homebase:
-`./homebase page graphs "Graphs" --url http://127.0.0.1:4000/`
+`./homebase page --url http://127.0.0.1:4000/`
+It takes the name from the program, so you don't have to open the program first. If the user picked a name: `./homebase page graphs "Graphs" --url http://127.0.0.1:4000/`.
 
 **A page the user has already:** `./homebase page` says where it is. Change its files, then steps 3 to 5. If it breaks in use, the page itself names the file and the line: ask the user for those words.
 

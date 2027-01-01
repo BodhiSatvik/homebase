@@ -1,8 +1,10 @@
 """./homebase page: makes a page of the user's own that works at once, or says where the ones they have are."""
+import html
 import json
 import re
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
 from hb import config, local
@@ -12,7 +14,8 @@ from hb.command import own
 NEW = Path(__file__).resolve().parent / "new"  # the files of a page that keeps a list, with ID and ${NAME} where its own stand
 HOW = f"""to list your pages:             {config.command()} page
 to make one, which you change:  {config.command()} page reading "Reading"
-to add one for a program:       {config.command()} page graphs "Graphs" --url http://127.0.0.1:4000/"""
+to add one for a program:       {config.command()} page --url http://127.0.0.1:4000/
+the same with a name you pick:  {config.command()} page graphs "Graphs" --url http://127.0.0.1:4000/"""
 
 
 def taken():
@@ -41,6 +44,20 @@ def make(id, name, url=None):
         print(f"· Nothing is answering at {said['url']} yet. Until it does, the tab says so")
 
 
+def called(url):
+    """The id and the name for a tab, from the title of the program there: “Pull requests · acme” gives pullrequests and Pull requests."""
+    try:
+        with urllib.request.urlopen(url, timeout=3) as page:
+            title = re.search(r"<title[^>]*>([^<]*)", page.read(99_999).decode(errors="replace"), re.I)
+    except OSError:
+        sys.exit(f"✗ nothing is answering at {url}, so its name isn’t known. Start that program, or give the tab a name:\n{HOW}")
+    name = " ".join(re.split(r"\s[|·–—-]\s|:\s", html.unescape(title[1]).strip() if title else "")[0].split())
+    name = name if len(name) <= 14 else name[:15].rpartition(" ")[0] or name[:14]
+    if not (id := re.sub("[^a-z]", "", name.lower())):
+        sys.exit(f"✗ the program at {url} doesn’t say what it’s called. Ask the user for a name, and give it to the tab:\n{HOW}")
+    return id, name
+
+
 def pages():
     """The folders of the user's pages, the ones that are wrong among them."""
     return sorted(at for at in (config.local() / "pages").glob("[!.]*") if at.is_dir())
@@ -55,6 +72,8 @@ if __name__ == "__main__":
     url = words[3] if len(words) == 4 and words[2] == "--url" else None
     if not words:
         shown()
+    elif len(words) == 2 and words[0] == "--url":
+        make(*called(own.address(words[1])), words[1])
     elif len(words) == 2 or url:
         make(words[0], words[1], url)
     else:

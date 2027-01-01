@@ -10,7 +10,7 @@ LIST = f"""Homebase, from the terminal. Type {config.command()} and then one of 
   demo [--app]     shows Homebase with made-up data in your browser. demo --app builds the app first and opens it in its own window
   setup            puts Homebase on this Mac, or updates it. It asks before it changes anything. setup --tickets adds a board that fills itself with tickets, and setup --help lists the rest
   run              opens your own Homebase in the browser until you press Ctrl-C. Use it where the app can't be built
-  page             lists your own pages. page reading "Reading" makes one. With --url http://127.0.0.1:PORT/ it's a tab for a program that already runs on this Mac
+  page             lists your own pages. page reading "Reading" makes one. page --url http://127.0.0.1:PORT/ makes a tab for a program that already runs on this Mac
   check            tells you in a few seconds what's wrong and how to fix it
   look reading     opens a page by day and by night and saves two pictures. look --url http://127.0.0.1:PORT/ does that for another program
   test [home …]    tests these pages with real clicks, or everything if you don't name any. test window tests the app itself

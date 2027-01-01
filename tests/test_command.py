@@ -1,4 +1,5 @@
 """./homebase as somebody types it. What opens the browser is a stand-in, which writes the address down."""
+import html
 import http.server
 import json
 import os
@@ -86,6 +87,21 @@ class Check(Typed):
         said = subprocess.run([ROOT / "homebase", "page", "prs", "PRs", "--url", f"http://127.0.0.1:{here.server_port}/"], env=env, capture_output=True, text=True).stdout
         self.assertIn("✓ PRs works", said)
         self.assertNotIn("Nothing is answering", said)
+
+    def test_a_tab_for_a_program_takes_its_name_from_the_program(self):
+        for title, made in (("Pull requests · acme", ("pullrequests", "Pull requests")), ("The &amp; of all trackers", ("theofall", "The &amp; of all")), ("", None)):
+            page = type("Page", (http.server.BaseHTTPRequestHandler,), {"log_message": lambda *said: None, "do_GET": lambda its: (its.send_response(200), its.end_headers(), its.wfile.write(f"<html><title>{title}</title>".encode()))})
+            here = http.server.HTTPServer(("127.0.0.1", 0), page)
+            threading.Thread(target=here.serve_forever, daemon=True).start()
+            self.addCleanup(lambda here=here: (here.shutdown(), here.server_close()))
+            url = f"http://127.0.0.1:{here.server_port}/"
+            done = subprocess.run([ROOT / "homebase", "page", "--url", url], env={**self.env, "HOMEBASE_LOCAL": str(self.at / "local")}, capture_output=True, text=True)
+            if made:
+                said = json.loads((self.at / "local/pages" / made[0] / "page.json").read_text())
+                self.assertEqual((done.returncode, said["name"], said["url"]), (0, html.unescape(made[1]), url))
+            else:
+                self.assertEqual(done.returncode, 1)
+                self.assertIn("doesn’t say what it’s called. Ask the user for a name", done.stderr)
 
     def test_what_failed_is_named_with_its_place_and_its_reason(self):
         self.assertEqual(failed("""..F

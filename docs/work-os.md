@@ -28,13 +28,20 @@ A chat that names a ticket (`HB-12`), an issue or a pull request (`owner/repo#12
 Open Claude in the tracker's folder and say: "Read section 3 of ~/homebase/docs/design.md and do that here. This program runs at http://127.0.0.1:7353/."
 
 ## What costs tokens
-| | Haiku 5.5 | Haiku 4.5 | Sonnet 5.6 |
+| | Haiku 5.5 | Haiku 4.5 | Sonnet 5.5 |
 |---|---|---|---|
 | Quick add, notes, chats, issues, pull requests, every page | 0 | 0 | 0 |
 | The daily tidy-up of 22 tickets (tried) | $0.001 | $0.01 (estimate) | not used |
 | This setup, with a tracker (tried) | $0.01 | $0.08 (estimate) | $0.09 |
-| A page of your own from one sentence (tried on Haiku 5.5) | $0.01 | $0.14 (estimate) | $0.23 (estimate) |
+| A page of your own from one sentence (tried) | $0.010 | $0.10 (estimate) | $0.14 |
+| A change to that page (tried) | $0.012 | $0.12 (estimate) | $0.13 |
+| A tab for a program on this Mac (tried) | $0.006 | $0.06 (estimate) | $0.05 |
+| A change to Homebase itself (tried) | $0.010 | $0.10 (estimate) | $0.11 |
+| Your tracker in Homebase's look (tried) | $0.009 | $0.09 (estimate) | $0.09 |
+| A change sent to the project (tried) | $0.007 | $0.07 (estimate) | $0.12 |
 | An issue of the newspaper (tried) | $0.10 | | $0.12 |
+
+On Haiku 5.5, every job from the setup down to sending a change worked three times out of three, in under two minutes each. So start with it.
 
 To spend little: pick the smallest model that does the job before your first message, use `/clear` between tasks, and keep chats short. A chat holds about 20,000 tokens before you've said a word.
 

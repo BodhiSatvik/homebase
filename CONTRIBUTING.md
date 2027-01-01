@@ -6,7 +6,7 @@ For the Claude that does it, in this order:
 
 1. `./homebase check` is green, and so is `./homebase test <page>` for each page you changed. If a test couldn't run, say so in the pull request.
 2. `git remote get-url --push origin`. If it says `no-push`, stop: this is a work computer.
-3. `gh auth status`. If that fails, ask the user to run `gh auth login`. Tell the user the name of the account: it will stand next to this change in public, for good. Go on after a yes.
+3. `gh auth status`. If that fails, ask the user to run `gh auth login`. Tell the user the name of the account: it will stand next to this change in public, for good. Go on after a yes. If the user already said that their account's name may be there, that's the yes.
 4. `gh repo fork --remote`, then `git switch -c <what-it-does>`.
 5. For this folder only, with both values from `gh api user`: `git config user.name <login>` and `git config user.email <id>+<login>@users.noreply.github.com`.
 6. Commit. `git log --format='%an %ae %cn %ce' upstream/main..` may only show that login and that address. If it shows anything else: `git commit --amend --reset-author --no-edit`.

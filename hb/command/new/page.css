@@ -1,6 +1,6 @@
 /* On only while this page shows. Colors by their names in web/css/tokens.css */
-.ID .rows { display: grid; gap: 4px; margin-bottom: 12px; }
-.ID form { display: flex; gap: 8px; }
+.ID form { display: flex; gap: 8px; margin-bottom: 12px; }
+.ID .rows { display: grid; gap: 4px; }
 .ID li { display: flex; align-items: center; gap: 12px; min-height: 32px; }
 .ID .tick { flex: none; width: 20px; height: 20px; padding: 0; border: 1.5px solid var(--ink3); border-radius: 50%; background: none; }
 .ID .tick[aria-pressed=true] { border-color: var(--lit); background: var(--lit); }
